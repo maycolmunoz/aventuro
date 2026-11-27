@@ -9,11 +9,11 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "dedoc/scramble": "^0.13",
-        "internachi/modular": "^3.0",
-        "laravel/framework": "^13.0",
+        "dedoc/scramble": "^0.12",
+        "internachi/modular": "^2.3",
+        "laravel/framework": "^12.68",
         "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^3.0",
+        "laravel/tinker": "^2.9",
         "modules/admin": "*",
         "modules/api-v1": "*",
         "modules/auth": "*",
@@ -30,7 +30,7 @@
         "laravel/sail": "^1.44",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
-        "phpunit/phpunit": "^12.0"
+        "phpunit/phpunit": "^11.0.1"
     },
     "autoload": {
         "psr-4": {
