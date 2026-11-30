@@ -8,7 +8,7 @@ It uses **JWT authentication** and offers a seamless, intuitive booking experien
 **Setup:** [Backend](./backend/README.md) · [Frontend](./frontend/README.md)
 
 ## 📦 **Tech Stack**
-**Backend:** Laravel 12, Internachi Modular 2.3, MoonShine 3, JWT-Auth 2, Scramble 0.12  
+**Backend:** Laravel 12, MoonShine 3, JWT-Auth 2, Scramble 0.13  
 **Frontend:** Vue 3, Pinia 2, DaisyUI 5, Tailwind CSS 4, Vite 6  
 **Tools:** PHP 8.4, MySQL 8
 

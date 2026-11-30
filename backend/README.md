@@ -6,9 +6,9 @@ Laravel API and MoonShine admin panel.
 
 - PHP 8.4
 - Composer 2
-- MySQL 8 (or Docker/Sail)
+- MySQL 8
 
-## Setup (local)
+## Setup
 
 ```bash
 cp .env.example .env
@@ -25,27 +25,11 @@ permissions, and prompts for a MoonShine super admin user.
 Set `FRONTEND_URL=http://localhost:5173` in `.env` so CORS allows the Vite
 dev server.
 
-## Setup with Sail
-
-```bash
-composer install
-cp .env.example .env
-vendor/bin/sail up -d
-vendor/bin/sail artisan jwt:secret
-vendor/bin/sail artisan launch:install
-vendor/bin/sail artisan storage:link
-```
-
-`FRONTEND_URL` must be set to `http://localhost:5173` here too.
-
 ## Run
 
 ```bash
 php artisan serve
 ```
-
-With Sail, the app is already served at `http://localhost` after
-`sail up -d`; do not start a second server.
 
 - Admin panel: `/admin`
 - API documentation: `/docs/v1`

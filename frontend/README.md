@@ -15,11 +15,8 @@ npm install
 npm run dev
 ```
 
-Vite runs on `http://localhost:5173` by default. `VITE_BACKEND_URL` must point
-to the Laravel API:
-
-- `http://localhost` when using Sail
-- `http://localhost:8000` when using `php artisan serve`
+Vite runs on `http://localhost:5173` by default. Point `VITE_BACKEND_URL` to
+the Laravel API at `http://localhost:8000` when using `php artisan serve`.
 
 Set `FRONTEND_URL=http://localhost:5173` in `backend/.env` as well; otherwise
 CORS rejects requests from the dev server.
