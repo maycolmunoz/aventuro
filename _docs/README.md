@@ -13,8 +13,7 @@
 
 | Category | Technology |
 | --- | --- |
-| Backend | Laravel 12, MoonShine 3, Dedoc Scramble 0.12 |
-| Backend modules | Internachi Modular 2.3, JWT-Auth 2 |
+| Backend | Laravel 12, MoonShine 4, JWT-Auth 2, Dedoc Scramble 0.13 |
 | Frontend | Vue 3, Pinia 2, Vue Router 4 |
 | UI | Tailwind CSS 4, DaisyUI 5, Vite 6 |
 | Tools | PHP 8.4, MySQL 8, Node.js 20+ |
