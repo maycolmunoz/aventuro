@@ -3,7 +3,7 @@
 Aventuro is a travel agency web application where users can explore travel packages, make reservations, and manage their accounts efficiently.  
 It uses **JWT authentication** and offers a seamless, intuitive booking experience.
 
-[📖 Documentation](./docs/README.md)
+[📖 Documentation](./_docs/README.md)
 
 **Setup:** [Backend](./backend/README.md) · [Frontend](./frontend/README.md)
 
@@ -13,7 +13,7 @@ It uses **JWT authentication** and offers a seamless, intuitive booking experien
 **Tools:** PHP 8.4, MySQL 8
 
 
-![Home](./docs/front/home.webp)
+![Home](./_docs/front/home.webp)
 
 ---
 
@@ -21,10 +21,10 @@ It uses **JWT authentication** and offers a seamless, intuitive booking experien
 
 ### 🔸 **Frontend**
 
-| ![Packages](./docs/front/packages.webp) | ![Package](./docs/front/package.webp) | ![Bookings](./docs/front/bookings.webp) | ![Booking](./docs/front/booking.webp) |
+| ![Packages](./_docs/front/packages.webp) | ![Package](./_docs/front/package.webp) | ![Bookings](./_docs/front/bookings.webp) | ![Booking](./_docs/front/booking.webp) |
 | :-------------------------------------: | :-----------------------------------: | :-------------------------------------: | :-----------------------------------: |
 
 ### 🔸 **Backend**
 
-| ![API Docs](./docs/back/doc-api.webp) | ![Admin Dashboard](./docs/back/admin-dashboard.webp) | ![Admin Packages](./docs/back/admin-packages.webp) | ![Admin Bookings](./docs/back/admin-bookings.webp) |
+| ![API Docs](./_docs/back/doc-api.webp) | ![Admin Dashboard](./_docs/back/admin-dashboard.webp) | ![Admin Packages](./_docs/back/admin-packages.webp) | ![Admin Bookings](./_docs/back/admin-bookings.webp) |
 | :-----------------------------------: | :--------------------------------------------------: | :------------------------------------------------: | :------------------------------------------------: |

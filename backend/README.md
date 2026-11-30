@@ -41,6 +41,6 @@ php artisan test
 vendor/bin/pint --test
 ```
 
-See [Architecture](../docs/architecture.md) and [AGENTS.md](AGENTS.md) for
+See [Architecture](../_docs/architecture.md) and [AGENTS.md](AGENTS.md) for
 AI-assisted development guidelines. Laravel Boost is optional for running
 the app.
