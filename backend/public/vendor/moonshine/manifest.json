@@ -1,13 +1,19 @@
 {
   "resources/css/main.css": {
     "file": "assets/main.css",
+    "name": "main",
+    "names": [
+      "main.css"
+    ],
     "src": "resources/css/main.css",
-    "isEntry": true
-  },
-  "resources/css/minimalistic.css": {
-    "file": "assets/minimalistic.css",
-    "src": "resources/css/minimalistic.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "fonts/Gilroy-Regular.woff2",
+      "fonts/Gilroy-Medium.woff2",
+      "fonts/Gilroy-SemiBold.woff2",
+      "fonts/Gilroy-Bold.woff2",
+      "fonts/Gilroy-Black.woff2"
+    ]
   },
   "resources/fonts/Gilroy-Black.woff2": {
     "file": "fonts/Gilroy-Black.woff2",

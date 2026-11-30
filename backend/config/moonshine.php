@@ -1,16 +1,18 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use App\MoonShine\Layouts\MoonShineLayout;
+use App\MoonShine\Pages\Dashboard;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse; // ponytail: L13 renames to PreventRequestForgery (alias keeps this working)
 use Illuminate\Cookie\Middleware\EncryptCookies;
-use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken; // ponytail: L13 renames to PreventRequestForgery (alias keeps this working)
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use MoonShine\Crud\Forms\FiltersForm;
+use MoonShine\Crud\Forms\LoginForm;
 use MoonShine\Laravel\Exceptions\MoonShineNotFoundException;
-use MoonShine\Laravel\Forms\FiltersForm;
-use MoonShine\Laravel\Forms\LoginForm;
 use MoonShine\Laravel\Http\Middleware\Authenticate;
 use MoonShine\Laravel\Http\Middleware\ChangeLocale;
 use MoonShine\Laravel\Pages\ErrorPage;
@@ -61,7 +63,9 @@ return [
         'enabled' => true,
         'guard' => 'moonshine',
         'model' => User::class,
-        'middleware' => Authenticate::class,
+        'middleware' => [
+            Authenticate::class,
+        ],
         'pipelines' => [],
     ],
 
@@ -74,7 +78,7 @@ return [
     ],
 
     // Layout, pages, forms
-    'layout' => App\MoonShine\Layouts\MoonShineLayout::class,
+    'layout' => MoonShineLayout::class,
 
     'forms' => [
         'login' => LoginForm::class,
@@ -82,7 +86,7 @@ return [
     ],
 
     'pages' => [
-        'dashboard' => App\MoonShine\Pages\Dashboard::class,
+        'dashboard' => Dashboard::class,
         'profile' => ProfilePage::class,
         'login' => LoginPage::class,
         'error' => ErrorPage::class,

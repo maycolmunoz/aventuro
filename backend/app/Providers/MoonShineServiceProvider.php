@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\MoonShine\Services\AdminModule;
+use App\MoonShine\Services\Launch;
 use Illuminate\Support\ServiceProvider;
 use MoonShine\Contracts\ColorManager\ColorManagerContract;
 use MoonShine\Contracts\Core\DependencyInjection\ConfiguratorContract;
@@ -17,13 +19,16 @@ class MoonShineServiceProvider extends ServiceProvider
      * @param  MoonShine  $core
      * @param  MoonShineConfigurator  $config
      */
-    public function boot(CoreContract $core, ConfiguratorContract $config, ColorManagerContract $colorManager): void
+    public function boot(CoreContract $core, ConfiguratorContract $config, ColorManagerContract $colorManager, AdminModule $adminModule, Launch $launch): void
     {
 
         $this->applyTheme($colorManager);
 
         $core
-            ->resources([])
+            ->resources([
+                ...$adminModule->getResources(),
+                ...$launch->getResources(),
+            ])
             ->pages([
                 ...$config->getPages(),
             ]);
