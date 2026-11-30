@@ -6,21 +6,19 @@ Aventuro is a monorepo: a Laravel backend and a Vue frontend.
 
 | Path | Responsibility |
 | --- | --- |
-| `app/Models`, `app/Enums` | Shared domain (Package, Booking, User, Category, Item, Offer) |
-| `app/Http`, `app/Providers`, `app/MoonShine` | Global middleware, providers, MoonShine layout and pages |
-| `app-modules/api-v1` | Public REST API v1 endpoints and filters |
-| `app-modules/auth` | JWT authentication endpoints |
-| `app-modules/admin` | MoonShine admin resources and services |
-| `app-modules/moonlaunch` | Installer command, permissions and RBAC |
+| `app/Models`, `app/Enums` | Shared domain (Package, Booking, User, Category, Item, Offer, Role) |
+| `app/Http/Controllers/Api/V1`, `app/Http/Requests/Api/V1`, `app/Http/Resources/Api/V1` | Public REST API v1 endpoints, validation and responses |
+| `app/Http/Filters` | Query filters used by the API |
+| `app/Http/Controllers/Auth`, `app/Http/Requests/Auth` | JWT authentication endpoints |
+| `app/MoonShine` | MoonShine admin resources, layout, pages, menu services and traits |
+| `app/Console/Commands` | Installer and permission commands |
+| `app/Providers` | Global and MoonShine service providers |
 | `database/` | Migrations, factories and seeders |
-| `tests/` and `app-modules/*/tests` | Global tests and module tests |
+| `tests/` | Feature and unit tests |
 
 ## Rule
 
-Shared domain lives in `app/`; module-specific delivery code lives in
-`app-modules/`. Do not duplicate models or move them into modules without a
-concrete reason.
-
-Module routes are auto-discovered by Internachi Modular. `routes/web.php`
-only serves the API documentation with Scramble; `routes/api.php` is
-intentionally empty.
+Use Laravel's standard structure. Shared domain lives in `app/Models` and
+`app/Enums`; delivery code lives beside it under `app/`. API routes are
+registered in `routes/api.php`; `routes/web.php` only serves the API
+documentation with Scramble.

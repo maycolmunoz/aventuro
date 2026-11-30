@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\MoonShine\Layouts;
 
 use App\MoonShine\Pages\Dashboard;
-use Modules\Admin\Services\AdminModule;
-use Modules\Moonlaunch\Services\Launch;
+use App\MoonShine\Services\AdminModule;
+use App\MoonShine\Services\Launch;
 use MoonShine\ColorManager\ColorManager;
 use MoonShine\Contracts\ColorManager\ColorManagerContract;
 use MoonShine\Laravel\Layouts\AppLayout;
