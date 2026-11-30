@@ -11,12 +11,13 @@ use App\Models\Package;
 use App\Models\User;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Laravel\Pages\Page;
+use MoonShine\MenuManager\Attributes\SkipMenu;
 use MoonShine\Support\Attributes\Icon;
 use MoonShine\UI\Components\Layout\Grid;
 use MoonShine\UI\Components\Metrics\Wrapped\ValueMetric;
 
 #[Icon('s.inbox')]
-#[\MoonShine\MenuManager\Attributes\SkipMenu]
+#[SkipMenu]
 class Dashboard extends Page
 {
     /**

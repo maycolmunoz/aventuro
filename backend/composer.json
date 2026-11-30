@@ -9,28 +9,21 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "dedoc/scramble": "^0.12",
-        "internachi/modular": "^2.3",
+        "dedoc/scramble": "^0.13",
         "laravel/framework": "^12.68",
-        "laravel/sanctum": "^4.0",
-        "laravel/tinker": "^2.9",
-        "modules/admin": "*",
-        "modules/api-v1": "*",
-        "modules/auth": "*",
-        "modules/moonlaunch": "*",
-        "moonshine/moonshine": "^3.0",
+        "laravel/tinker": "^3.2",
+        "moonshine/moonshine": "^4.0",
         "php-open-source-saver/jwt-auth": "^2.5",
-        "sweet1s/moonshine-roles-permissions": "^3.0"
+        "sweet1s/moonshine-roles-permissions": "^4.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
         "laravel/boost": "^2.7",
-        "laravel/breeze": "^2.1",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.44",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
-        "phpunit/phpunit": "^11.0.1"
+        "phpunit/phpunit": "^13"
     },
     "autoload": {
         "psr-4": {
@@ -76,14 +69,5 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "path",
-            "url": "app-modules/*",
-            "options": {
-                "symlink": true
-            }
-        }
-    ]
+    "prefer-stable": true
 }

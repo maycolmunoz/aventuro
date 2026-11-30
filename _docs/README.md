@@ -1,60 +1,30 @@
-## 🚀 **Installation**
+# Aventuro Documentation
 
-## 📦 **Stack & Packages**
+## Getting started
 
-| **Category** | **Technology / Package** | **Description**           |
-| ------------ | ------------------------ | ------------------------- |
-| **Backend**  | Laravel v11              | Core backend framework    |
-|              | Internachi Modular v2    | modular setup             |
-|              | MoonShine v3             | Admin panel               |
-|              | Dedoc Scramble v0.11     | Doc Api                   |
-|              | JWT-Auth v2              | JWT Authentication        |
-| **Frontend** | Vue.js v3                | Frontend framework        |
-|              | Pinia v2                 | State management          |
-|              | DaisyUI v5               | Components framework      |
-| **Tools**    | PHP v8.2                 | Runtime                   |
-|              | MySQL v8                 | Database                  |
+- [Backend setup](../backend/README.md)
+- [Frontend setup](../frontend/README.md)
 
-Follow these steps to run the project locally:
+## Architecture
 
-### 1️⃣ **Clone the Repository**
-```bash
-git clone https://github.com/maycolmunoz/aventuro.git
-cd aventuro
-````
+- [Architecture overview](architecture.md)
 
----
+## Stack
 
-### 2️⃣ **Backend Setup**
+| Category | Technology |
+| --- | --- |
+| Backend | Laravel 12, MoonShine 4, JWT-Auth 2, Dedoc Scramble 0.13 |
+| Frontend | Vue 3, Pinia 2, Vue Router 4 |
+| UI | Tailwind CSS 4, DaisyUI 5, Vite 6 |
+| Tools | PHP 8.4, MySQL 8, Node.js 20+ |
 
-```bash
-cd backend
-cp .env.example .env
-composer install
-php artisan jwt:secret
-php artisan launch:install
-php artisan storage:link
-php artisan boost:install
-```
+## Database
 
-#### 📂 **Backend Routes**
+![Database diagram](./back/aventuroDB.webp)
 
-* **Admin Panel:** `/admin`
-* **API Documentation:** `/docs/v1`
+Source: [`aventuroDB.drawio`](./back/aventuroDB.drawio)
 
----
+## Routes
 
-### 3️⃣ **Frontend Setup**
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## 🗄️ **Database Diagram**
-
-![Database](./back/aventuroDB.webp)
-
+- Admin panel: `/admin`
+- API documentation: `/docs/v1`

@@ -10,38 +10,49 @@ class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_users_can_authenticate_with_valid_credentials(): void
     {
         $user = User::factory()->create();
 
-        $response = $this->post('/login', [
+        $response = $this->postJson('/api/login', [
             'email' => $user->email,
             'password' => 'password',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertNoContent();
+        $response
+            ->assertOk()
+            ->assertJsonPath('user.id', $user->id)
+            ->assertJsonPath('user.email', $user->email)
+            ->assertJsonStructure(['user' => ['id', 'name', 'email'], 'token']);
+
+        $this->assertIsString($response->json('token'));
     }
 
-    public function test_users_can_not_authenticate_with_invalid_password(): void
+    public function test_users_cannot_authenticate_with_invalid_password(): void
     {
         $user = User::factory()->create();
 
-        $this->post('/login', [
+        $response = $this->postJson('/api/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
         ]);
 
-        $this->assertGuest();
+        $response->assertUnauthorized()->assertJson(['error' => 'Unauthorized']);
+
+        $this->assertGuest('api');
     }
 
-    public function test_users_can_logout(): void
+    public function test_users_can_logout_and_invalidate_their_token(): void
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->post('/logout');
+        $token = $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->json('token');
 
-        $this->assertGuest();
-        $response->assertNoContent();
+        $this->withToken($token)->postJson('/api/logout')->assertOk();
+
+        $this->withToken($token)->getJson('/api/v1/users')->assertUnauthorized();
     }
 }
