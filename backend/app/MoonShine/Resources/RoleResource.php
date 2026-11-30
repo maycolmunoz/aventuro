@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\Role;
+use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Traits\Properties;
 use MoonShine\Contracts\UI\ComponentContract;
 use MoonShine\Contracts\UI\FieldContract;
-use MoonShine\Laravel\Enums\Action;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
+use MoonShine\Laravel\Pages\Crud\IndexPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
+use MoonShine\Support\Enums\Action;
 use MoonShine\Support\Enums\PageType;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Components\Layout\Box;
@@ -37,6 +40,15 @@ class RoleResource extends ModelResource
             ->redirectAfterSave(PageType::FORM)
             ->itemsPerPage(10)
             ->column('name');
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     protected function activeActions(): ListOf
@@ -77,10 +89,7 @@ class RoleResource extends ModelResource
         return $this->indexFields();
     }
 
-    // /**
-    //  * @return array{name: array|string}
-    //  */
-    protected function rules($item): array
+    public function formRules($item): array
     {
         return [
             'name' => ['required', 'min:5'],

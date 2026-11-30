@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\User;
+use App\MoonShine\Pages\FormPage;
+use App\MoonShine\Pages\IndexPage;
 use App\MoonShine\Traits\Properties;
 use Illuminate\Contracts\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use MoonShine\Laravel\Enums\Action;
 use MoonShine\Laravel\Fields\Relationships\HasMany;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
+use MoonShine\Support\Enums\Action;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Fields\Email;
 use MoonShine\UI\Fields\ID;
@@ -32,8 +34,16 @@ class CustomerResource extends ModelResource
     public function __construct()
     {
         $this->title('Customers')
-            ->columnSelection()
             ->column('name');
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     protected function activeActions(): ListOf
@@ -79,15 +89,4 @@ class CustomerResource extends ModelResource
     {
         return ['id', 'name', 'email'];
     }
-
-    /**
-     * @param  User  $item
-     * @return array<string, string[]|string>
-     *
-     * @see https://laravel.com/docs/validation#available-validation-rules
-     */
-    // public function rules(Model $item): array
-    // {
-    //     return [];
-    // }
 }

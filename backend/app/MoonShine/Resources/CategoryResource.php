@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\Category;
+use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Traits\Properties;
 use MoonShine\Components\MoonShineComponent;
 use MoonShine\Fields\Field;
-use MoonShine\Laravel\Enums\Action;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
+use MoonShine\Laravel\Pages\Crud\IndexPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
+use MoonShine\Support\Enums\Action;
 use MoonShine\Support\Enums\PageType;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Components\Layout\Flex;
@@ -35,6 +38,15 @@ class CategoryResource extends ModelResource
             ->itemsPerPage(15)
             ->column('name')
             ->allInModal();
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     protected function activeActions(): ListOf
@@ -86,7 +98,7 @@ class CategoryResource extends ModelResource
      *
      * @see https://laravel.com/docs/validation#available-validation-rules
      */
-    public function rules(mixed $item): array
+    public function formRules(mixed $item): array
     {
         return [
             'name' => moonshineRequest()->isMethod('post')

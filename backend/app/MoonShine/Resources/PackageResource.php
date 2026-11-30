@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\Package;
+use App\MoonShine\Pages\FormPage;
+use App\MoonShine\Pages\IndexPage;
 use App\MoonShine\Traits\Properties;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\Laravel\Fields\Relationships\HasMany;
 use MoonShine\Laravel\Fields\Relationships\HasOne;
 use MoonShine\Laravel\Fields\Slug;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
 use MoonShine\Support\Enums\PageType;
@@ -40,10 +43,17 @@ class PackageResource extends ModelResource
         $this->title('Packages')
             ->redirectAfterSave(PageType::FORM)
             ->itemsPerPage(10)
-            ->stickyTable(false)
-            ->columnSelection()
             ->with(['category'])
             ->column('title');
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     public function indexFields(): array
@@ -134,7 +144,7 @@ class PackageResource extends ModelResource
      *
      * @see https://laravel.com/docs/validation#available-validation-rules
      */
-    public function rules(mixed $item): array
+    public function formRules(mixed $item): array
     {
         if (moonshineRequest()->method() == 'PUT') {
             return [

@@ -6,12 +6,15 @@ namespace App\MoonShine\Resources;
 
 use App\Enums\BookingStatus;
 use App\Models\Booking;
+use App\MoonShine\Pages\FormPage;
+use App\MoonShine\Pages\IndexPage;
 use App\MoonShine\Traits\Properties;
 use MoonShine\Components\MoonShineComponent;
-use MoonShine\Laravel\Enums\Action;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
+use MoonShine\Support\Enums\Action;
 use MoonShine\Support\Enums\PageType;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Components\Layout\Flex;
@@ -37,9 +40,17 @@ class BookingResource extends ModelResource
     {
         $this->title('Bookings')
             ->redirectAfterSave(PageType::INDEX)
-            ->columnSelection()
             ->with(['package', 'user'])
             ->editInModal();
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     protected function activeActions(): ListOf
@@ -48,9 +59,9 @@ class BookingResource extends ModelResource
             ->only(Action::UPDATE);
     }
 
-    public function getBadge(): ?int
+    public function getBadge(): ?string
     {
-        return Booking::where('status', 'Pending')->count();
+        return (string) Booking::where('status', 'Pending')->count();
     }
 
     /**
@@ -93,7 +104,7 @@ class BookingResource extends ModelResource
      *
      * @see https://laravel.com/docs/validation#available-validation-rules
      */
-    public function rules(mixed $item): array
+    public function formRules(mixed $item): array
     {
         return [
             'status' => ['required', 'in:Pending,Cancelled,Payed'],

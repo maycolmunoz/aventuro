@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df5b3e09322c4a3439b9b32cd377e4f8",
+    "content-hash": "98003ed3ee5ef9aafb421270da2a33fd",
     "packages": [
         {
             "name": "brick/math",
@@ -2417,54 +2417,60 @@
         },
         {
             "name": "moonshine/moonshine",
-            "version": "3.18.1",
+            "version": "4.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/moonshine-software/moonshine.git",
-                "reference": "3f68883232b6210879d380a264e32aeee3754d8e"
+                "reference": "a00c72cfccc741e27ea658be72293c4c360b4fcd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/moonshine-software/moonshine/zipball/3f68883232b6210879d380a264e32aeee3754d8e",
-                "reference": "3f68883232b6210879d380a264e32aeee3754d8e",
+                "url": "https://api.github.com/repos/moonshine-software/moonshine/zipball/a00c72cfccc741e27ea658be72293c4c360b4fcd",
+                "reference": "a00c72cfccc741e27ea658be72293c4c360b4fcd",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "illuminate/contracts": "^10|^11|^12",
-                "illuminate/filesystem": "^10|^11|^12",
-                "illuminate/support": "^10|^11|^12",
-                "illuminate/view": "^10|^11|^12",
+                "illuminate/contracts": "^10|^11|^12|^13",
+                "illuminate/filesystem": "^10|^11|^12|^13",
+                "illuminate/support": "^10|^11|^12|^13",
+                "illuminate/view": "^10|^11|^12|^13",
                 "lee-to/fast-attributes": "^0.3",
                 "lee-to/laravel-package-command": "^0.9",
                 "nyholm/psr7": "^1.8",
                 "php": "^8.2",
                 "psr/container": "^2.0",
                 "psr/http-message": "^2.0",
-                "symfony/psr-http-message-bridge": "^7.2"
+                "psr/simple-cache": "^3.0",
+                "symfony/http-foundation": "^6.2|^7.1|^7.2|^7.3|^8.0",
+                "symfony/psr-http-message-bridge": "^6.2|^7.1|^7.2|^7.3|^8.0"
             },
             "replace": {
                 "moonshine/asset-manager": "self.version",
                 "moonshine/color-manager": "self.version",
                 "moonshine/contracts": "self.version",
                 "moonshine/core": "self.version",
+                "moonshine/crud": "self.version",
                 "moonshine/laravel": "self.version",
                 "moonshine/menu-manager": "self.version",
                 "moonshine/support": "self.version",
                 "moonshine/ui": "self.version"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.68",
-                "larastan/larastan": "3.4.0",
-                "moonshine/import-export": "^1.0",
-                "orchestra/testbench": "^9.9",
-                "pestphp/pest": "^3",
-                "pestphp/pest-plugin-laravel": "^3",
-                "rector/rector": "~2.1.0",
+                "friendsofphp/php-cs-fixer": "^3.89",
+                "larastan/larastan": "^3.4",
+                "moonshine/import-export": "^2.0",
+                "orchestra/testbench": "^11",
+                "pestphp/pest": "^4",
+                "pestphp/pest-plugin-laravel": "^4",
+                "rector/rector": "^2.3",
                 "symplify/monorepo-builder": "^11.2"
             },
             "type": "library",
             "extra": {
+                "skills": {
+                    "source": "skills"
+                },
                 "laravel": {
                     "providers": [
                         "MoonShine\\Laravel\\Providers\\MoonShineServiceProvider"
@@ -2480,6 +2486,7 @@
                     "MoonShine\\": "src/",
                     "MoonShine\\UI\\": "src/UI/src",
                     "MoonShine\\Core\\": "src/Core/src",
+                    "MoonShine\\Crud\\": "src/Crud/src",
                     "MoonShine\\Laravel\\": "src/Laravel/src",
                     "MoonShine\\Support\\": "src/Support/src",
                     "MoonShine\\Contracts\\": "src/Contracts/src",
@@ -2496,12 +2503,12 @@
             "authors": [
                 {
                     "name": "Danil Shutsky",
-                    "email": "info@cutcode.ru",
+                    "email": "info@cutcode.dev",
                     "homepage": "https://cutcode.dev"
                 }
             ],
             "description": "Laravel administration panel",
-            "homepage": "https://moonshine-laravel.com",
+            "homepage": "https://getmoonshine.app",
             "keywords": [
                 "admin",
                 "dashboard",
@@ -2514,16 +2521,12 @@
             },
             "funding": [
                 {
-                    "url": "https://github.com/moonshine-software",
-                    "type": "github"
-                },
-                {
-                    "url": "https://opencollective.com/moonshine",
-                    "type": "open_collective"
+                    "url": "https://boosty.to/cutcode",
+                    "type": "boosty"
                 }
             ],
-            "time": "2026-08-30T10:49:26+00:00",
-            "published-time": "2026-09-03T09:39:43+00:00"
+            "time": "2026-11-06T14:49:58+00:00",
+            "published-time": "2026-11-06T15:01:22+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -4213,16 +4216,16 @@
         },
         {
             "name": "sweet1s/moonshine-roles-permissions",
-            "version": "3.1.0",
+            "version": "4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SWEET1S/moonshine-roles-permissions.git",
-                "reference": "29136d4e512361634db097f03d5c5d54669cec5b"
+                "reference": "81a5a093134d15bf7601d9b837f6a54d9c68c878"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SWEET1S/moonshine-roles-permissions/zipball/29136d4e512361634db097f03d5c5d54669cec5b",
-                "reference": "29136d4e512361634db097f03d5c5d54669cec5b",
+                "url": "https://api.github.com/repos/SWEET1S/moonshine-roles-permissions/zipball/81a5a093134d15bf7601d9b837f6a54d9c68c878",
+                "reference": "81a5a093134d15bf7601d9b837f6a54d9c68c878",
                 "shasum": ""
             },
             "require": {
@@ -4233,12 +4236,12 @@
                 "spatie/laravel-permission": "^6.2"
             },
             "conflict": {
-                "moonshine/moonshine": "<3.0"
+                "moonshine/moonshine": "<4.0"
             },
             "require-dev": {
                 "brianium/paratest": "^6.8",
                 "mockery/mockery": "^1.4.4",
-                "moonshine/moonshine": "^3.0",
+                "moonshine/moonshine": "^4.0",
                 "orchestra/testbench": "^4.0|^5.0|^6.0|^7.0|^8.0",
                 "phpstan/phpstan": "^1.4.7",
                 "phpunit/phpunit": "^9.5.8"
@@ -4279,8 +4282,8 @@
                 "issues": "https://github.com/sweet1s/moonshine-roles-permissions/issues",
                 "source": "https://github.com/sweet1s/moonshine-roles-permissions"
             },
-            "time": "2025-10-08T19:22:24+00:00",
-            "published-time": "2025-10-08T19:22:55+00:00"
+            "time": "2025-11-12T11:02:17+00:00",
+            "published-time": "2025-11-12T11:03:02+00:00"
         },
         {
             "name": "symfony/clock",
@@ -6361,37 +6364,36 @@
         },
         {
             "name": "symfony/psr-http-message-bridge",
-            "version": "v7.4.24",
+            "version": "v8.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/psr-http-message-bridge.git",
-                "reference": "c45b7b6cc7ca77b9e283be11a4155bf4d098caa9"
+                "reference": "3d6c3785ee0aa498f6d912f1af7cf48fd978705b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/c45b7b6cc7ca77b9e283be11a4155bf4d098caa9",
-                "reference": "c45b7b6cc7ca77b9e283be11a4155bf4d098caa9",
+                "url": "https://api.github.com/repos/symfony/psr-http-message-bridge/zipball/3d6c3785ee0aa498f6d912f1af7cf48fd978705b",
+                "reference": "3d6c3785ee0aa498f6d912f1af7cf48fd978705b",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.2",
+                "php": ">=8.4.1",
                 "psr/http-message": "^1.0|^2.0",
-                "symfony/http-foundation": "^6.4|^7.0|^8.0"
+                "symfony/http-foundation": "^7.4|^8.0"
             },
             "conflict": {
-                "php-http/discovery": "<1.15",
-                "symfony/http-kernel": "<6.4"
+                "php-http/discovery": "<1.15"
             },
             "require-dev": {
                 "nyholm/psr7": "^1.1",
                 "php-http/discovery": "^1.15",
                 "psr/log": "^1.1.4|^2|^3",
-                "symfony/browser-kit": "^6.4|^7.0|^8.0",
-                "symfony/config": "^6.4|^7.0|^8.0",
-                "symfony/event-dispatcher": "^6.4|^7.0|^8.0",
-                "symfony/framework-bundle": "^6.4.13|^7.1.6|^8.0",
-                "symfony/http-kernel": "^6.4.13|^7.1.6|^8.0",
-                "symfony/runtime": "^6.4.13|^7.1.6|^8.0"
+                "symfony/browser-kit": "^7.4|^8.0",
+                "symfony/config": "^7.4|^8.0",
+                "symfony/event-dispatcher": "^7.4|^8.0",
+                "symfony/framework-bundle": "^7.4|^8.0",
+                "symfony/http-kernel": "^7.4|^8.0",
+                "symfony/runtime": "^7.4|^8.0"
             },
             "type": "symfony-bridge",
             "autoload": {
@@ -6425,7 +6427,7 @@
                 "psr-7"
             ],
             "support": {
-                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v7.4.24"
+                "source": "https://github.com/symfony/psr-http-message-bridge/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -6445,8 +6447,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T14:11:56+00:00",
-            "published-time": "2026-11-25T09:23:35+00:00"
+            "time": "2026-11-24T14:12:36+00:00",
+            "published-time": "2026-11-28T12:12:32+00:00"
         },
         {
             "name": "symfony/routing",

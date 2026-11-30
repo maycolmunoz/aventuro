@@ -35,19 +35,9 @@ trait Properties
         return $this->set('column', $column);
     }
 
-    protected function sortColumn(string $sortColumn): static
-    {
-        return $this->set('sortColumn', $sortColumn);
-    }
-
     protected function async(bool $isAsync): static
     {
         return $this->set('isAsync', $isAsync);
-    }
-
-    protected function precognitive(bool $precognitive): static
-    {
-        return $this->set('isPrecognitive', $precognitive);
     }
 
     protected function redirectAfterSave(PageType $redirectAfterSave): static
@@ -80,25 +70,6 @@ trait Properties
             ->createInModal(true)
             ->editInModal(true)
             ->detailInModal(true);
-    }
-
-    // ─────────────────────────────────────────────
-    // 🔹 UI / Table
-    // ─────────────────────────────────────────────
-
-    protected function columnSelection(bool $columnSelection = true): static
-    {
-        return $this->set('columnSelection', $columnSelection);
-    }
-
-    protected function stickyTable(bool $stickyTable = true): static
-    {
-        return $this->set('stickyTable', $stickyTable);
-    }
-
-    protected function errorsAbove(bool $errorsAbove = true): static
-    {
-        return $this->set('errorsAbove', $errorsAbove);
     }
 
     // ─────────────────────────────────────────────

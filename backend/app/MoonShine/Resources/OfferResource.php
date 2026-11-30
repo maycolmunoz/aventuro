@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\Offer;
+use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Traits\Properties;
-use MoonShine\Laravel\Enums\Action;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
+use MoonShine\Laravel\Pages\Crud\IndexPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
+use MoonShine\Support\Enums\Action;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Fields\DateRange;
 use MoonShine\UI\Fields\ID;
@@ -30,6 +33,15 @@ class OfferResource extends ModelResource
     {
         $this->title('Offers')
             ->with(['package']);
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     protected function activeActions(): ListOf
@@ -84,7 +96,7 @@ class OfferResource extends ModelResource
      *
      * @see https://laravel.com/docs/validation#available-validation-rules
      */
-    public function rules(mixed $item): array
+    public function formRules(mixed $item): array
     {
         return [
             'package_id' => 'required|integer|exists:packages,id',

@@ -31,17 +31,17 @@ class AdminModule
 
         return MenuRBAC::menu(
             MenuGroup::make('Travels', [
-                MenuItem::make('Categories', CategoryResource::class),
+                MenuItem::make(CategoryResource::class, 'Categories'),
 
-                MenuItem::make('Packages', PackageResource::class),
+                MenuItem::make(PackageResource::class, 'Packages'),
 
-                MenuItem::make('Offers', OfferResource::class),
+                MenuItem::make(OfferResource::class, 'Offers'),
 
-                MenuItem::make('Bookings', BookingResource::class),
+                MenuItem::make(BookingResource::class, 'Bookings'),
 
             ])->icon('s.paper-airplane'),
 
-            MenuItem::make('Customers', CustomerResource::class),
+            MenuItem::make(CustomerResource::class, 'Customers'),
         );
     }
 }

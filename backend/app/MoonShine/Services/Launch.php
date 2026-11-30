@@ -24,13 +24,13 @@ class Launch
     {
         return MenuRBAC::menu(
             MenuGroup::make('system', [
-                MenuItem::make('admins_title', AdminResource::class)
+                MenuItem::make(AdminResource::class, 'admins_title')
                     ->translatable('ui.resource'),
 
-                MenuItem::make('role', RoleResource::class)
+                MenuItem::make(RoleResource::class, 'role')
                     ->translatable('ui.resource'),
 
-                MenuItem::make('permissions', PermissionResource::class)
+                MenuItem::make(PermissionResource::class, 'permissions')
                     ->translatable('moonshine-rbac::ui')
                     ->icon('s.shield-check'),
             ])

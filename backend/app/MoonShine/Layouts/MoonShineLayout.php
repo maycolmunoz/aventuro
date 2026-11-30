@@ -47,7 +47,7 @@ final class MoonShineLayout extends AppLayout
     protected function menu(): array
     {
         return [
-            MenuItem::make('Dashboard', Dashboard::class),
+            MenuItem::make(Dashboard::class, 'Dashboard'),
             ...app(Launch::class)->getMenu(),
             ...app(AdminModule::class)->getMenu(),
 

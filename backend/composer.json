@@ -12,9 +12,9 @@
         "dedoc/scramble": "^0.13",
         "laravel/framework": "^12.68",
         "laravel/tinker": "^3.2",
-        "moonshine/moonshine": "^3.0",
+        "moonshine/moonshine": "^4.0",
         "php-open-source-saver/jwt-auth": "^2.5",
-        "sweet1s/moonshine-roles-permissions": "^3.0"
+        "sweet1s/moonshine-roles-permissions": "^4.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

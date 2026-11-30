@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\Item;
+use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Traits\Properties;
-use MoonShine\Laravel\Enums\Action;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
+use MoonShine\Laravel\Pages\Crud\IndexPage;
 use MoonShine\Laravel\Resources\ModelResource;
+use MoonShine\Support\Enums\Action;
 use MoonShine\Support\ListOf;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Text;
@@ -24,6 +27,15 @@ class ItemResource extends ModelResource
     protected string $model = Item::class;
 
     protected string $title = 'Items';
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
+    }
 
     protected function activeActions(): ListOf
     {
@@ -60,7 +72,7 @@ class ItemResource extends ModelResource
      *
      * @see https://laravel.com/docs/validation#available-validation-rules
      */
-    public function rules(mixed $item): array
+    public function formRules(mixed $item): array
     {
         return [
             'name' => 'required|max:200',

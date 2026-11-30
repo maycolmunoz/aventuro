@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\MoonShine\Resources;
 
 use App\Models\User;
+use App\MoonShine\Pages\FormPage;
+use App\MoonShine\Pages\IndexPage;
 use App\MoonShine\Traits\Properties;
 use Illuminate\Validation\Rule;
 use MoonShine\Contracts\UI\FieldContract;
 use MoonShine\Laravel\Fields\Relationships\BelongsToMany;
+use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Laravel\Resources\ModelResource;
 use MoonShine\Support\Attributes\Icon;
 use MoonShine\UI\Components\Badge;
@@ -42,10 +45,18 @@ class AdminResource extends ModelResource
     public function __construct()
     {
         $this->title(__('ui.resource.admins_title'))
-            ->columnSelection(true)
             ->with(['roles'])
             ->column('name')
-            ->isAsync(false);
+            ->async(false);
+    }
+
+    protected function pages(): array
+    {
+        return [
+            IndexPage::class,
+            FormPage::class,
+            DetailPage::class,
+        ];
     }
 
     /**
@@ -140,7 +151,7 @@ class AdminResource extends ModelResource
     /**
      * @return array{name: array|string, moonshine_user_role_id: array|string, email: array|string, password: array|string}
      */
-    protected function rules($item): array
+    public function formRules($item): array
     {
         return [
             'name' => 'required',
