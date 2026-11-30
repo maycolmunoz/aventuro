@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -33,8 +32,6 @@ class RegisteredUserController
             'email' => $request->email,
             'password' => Hash::make($request->string('password')),
         ]);
-
-        // event(new Registered($user));
 
         $token = auth()->login($user);
 
