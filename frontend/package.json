@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext .vue,.js,.ts --fix",
+    "lint": "eslint . --fix",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -20,14 +20,14 @@
     "vue-toastification": "^2.0.0-rc.5"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^5.2.1",
-    "autoprefixer": "^10.4.19",
-    "eslint": "^8.57.0",
-    "eslint-plugin-vue": "^9.23.0",
-    "postcss": "^8.5.26",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
     "prettier": "^3.2.5",
     "tailwindcss": "^4.3.3",
-    "vite": "^6.4.3"
+    "vite": "^6.4.3",
+    "vue-eslint-parser": "^10.5.1"
   }
 }

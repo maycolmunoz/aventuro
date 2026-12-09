@@ -2,10 +2,8 @@
 import { useFilterStore } from '@/stores/filter';
 import { onMounted } from 'vue';
 import { RouterLink } from 'vue-router';
-import Category from '../icons/Category.vue';
+import CategoryIcon from '../icons/CategoryIcon.vue';
 
-
-const c = useFilterStore()
 
 const filters = useFilterStore()
 
@@ -15,7 +13,7 @@ const search = () => {
 }
 
 onMounted(() => {
-  c.getCategories()
+  filters.getCategories()
 })
 </script>
 
@@ -57,14 +55,14 @@ onMounted(() => {
               <div class="flex flex-col gap-6">
                 <p class="font-semibold">Categories</p>
                 <div class="flex flex-wrap items-center gap-2">
-                  <template v-for="category, index in c.categories" v-bind:key="index">
+                  <template v-for="category, index in filters.categories" v-bind:key="index">
                     <button type="button"
                       class="flex gap-3 rounded-md border border-gray-100 shadow bg-white/80 backdrop-blur-lg text-gray-900 p-1 font-semibold"
-                      :class="filters.category === category.id ? 'bg-red-500' : ''" @click="() => {
+                      :class="filters.queries.categoryId === category.id ? 'bg-red-500' : ''" @click="() => {
                         filters.queries.categoryId = category.id
                         search()
                       }">
-                      <Category class="w-5" />{{ category.name }}
+                      <CategoryIcon class="w-5" />{{ category.name }}
                     </button>
                   </template>
 

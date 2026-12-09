@@ -27,7 +27,7 @@ defineProps(['pack'])
 
         <div class="mt-1">
           <span>$ {{ pack.price }}</span>
-          <span v-if="pack.priced" class="badge badge-error rounded-lg mx-1" title="Discount">10%
+          <span v-if="pack.priced" class="badge badge-error rounded-lg mx-1" title="Discount">{{ pack.offer.discount }}%
           </span>
 
         </div>

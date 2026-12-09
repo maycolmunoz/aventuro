@@ -13,9 +13,7 @@ class ApiFilters
     protected array $operatorMap = [
         'eq' => '=',
         'lt' => '<',
-        'lte' => '<=',
         'gt' => '>',
-        'gte' => '=>',
     ];
 
     public function transform(Request $request)

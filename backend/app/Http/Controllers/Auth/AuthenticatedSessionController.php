@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AuthenticatedSessionController
 {
@@ -16,9 +16,15 @@ class AuthenticatedSessionController
      */
     public function store(LoginRequest $request)
     {
+        $request->ensureIsNotRateLimited();
+
         if (! $token = auth()->attempt($request->only(['email', 'password']))) {
+            RateLimiter::hit($request->throttleKey());
+
             return response()->json(['error' => 'Unauthorized'], 401);
         }
+
+        RateLimiter::clear($request->throttleKey());
 
         return response()->json([
             'user' => auth()->user(),
@@ -29,7 +35,7 @@ class AuthenticatedSessionController
     /**
      * Destroy an authenticated session.
      */
-    public function destroy(Request $request): JsonResponse
+    public function destroy(): JsonResponse
     {
         auth()->logout();
 

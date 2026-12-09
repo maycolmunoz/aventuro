@@ -2,7 +2,7 @@
 import { useFilterStore } from '@/stores/filter';
 
 
-const { meta } = defineProps(['meta', 'name'])
+const { meta } = defineProps(['meta'])
 
 
 const filter = useFilterStore()

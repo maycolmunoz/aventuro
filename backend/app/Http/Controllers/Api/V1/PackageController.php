@@ -19,7 +19,6 @@ class PackageController
     {
         $filter = new PackageFilter;
         $queryItems = $filter->transform($request);
-        // return $request->query('q');
 
         $packages = Package::with(['offer', 'category'])
             ->where($queryItems)
@@ -30,14 +29,6 @@ class PackageController
             ->appends($request->query());
 
         return PackageResource::collection($packages);
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
     }
 
     /**
@@ -54,21 +45,5 @@ class PackageController
         return response()->json([
             'package' => new PackageResource($package),
         ]);
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 }

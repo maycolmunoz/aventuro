@@ -72,19 +72,10 @@ const router = createRouter({
       name: 'NotFound',
       component: E404View,
     },
-
-    // {
-      // path: '/about',
-      // name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-    //   component: () => import('../views/AboutView.vue')
-    // }
   ]
 })
 
-router.beforeEach((to, from) => {
+router.beforeEach((to) => {
  const {token}=useAuthStore();
   
   // explicitly return false to cancel the navigation

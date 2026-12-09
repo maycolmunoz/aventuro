@@ -14,6 +14,7 @@ class User extends Authenticatable implements JWTSubject
     use HasFactory, Notifiable;
     use MoonshineRBACHasRoles;
 
+    // Used by sweet1s/moonshine-roles-permissions.
     const SUPER_ADMIN_ROLE_ID = 1;
 
     /**

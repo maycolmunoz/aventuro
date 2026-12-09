@@ -38,7 +38,7 @@ const total = computed(() => count.value * (pack.data.priced ? pack.data.priced 
 
 const handleSubmit = async () => {
     booking.package_id = pack.data.id
-    booking.quantity = count;
+    booking.quantity = count.value;
     try {
         await client.post('/api/v1/bookings', booking);
         toast.success('Booking Created')

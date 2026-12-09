@@ -45,7 +45,7 @@ onMounted(()=>{
             </template>
         </div>
         <div class="mx-auto sm:w-1/2">
-            <PaginationC :meta="bookings.meta" name="bookings"  />
+            <PaginationC :meta="bookings.meta" />
         </div>
         </template>
         <div v-else class="flex justify-center w-screen mt-10">

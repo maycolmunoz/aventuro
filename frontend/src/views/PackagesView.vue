@@ -43,7 +43,7 @@ onMounted(()=>{
         <PackageItem :pack />
         </template>
       </div>
-      <PaginationC name="packages" :meta="packages.meta" />
+      <PaginationC :meta="packages.meta" />
     </div>
   </FilterP>
 </template>

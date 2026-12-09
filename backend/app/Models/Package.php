@@ -45,11 +45,6 @@ class Package extends Model
         return $this->belongsTo(Category::class);
     }
 
-    // public function getRouteKeyName(): string
-    // {
-    //     return 'slug';
-    // }
-
     public function priced()
     {
         if ($offer = $this->offer) {

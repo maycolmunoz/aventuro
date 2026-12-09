@@ -5,7 +5,3 @@
     <div class="w-5 h-5 bg-indigo-600 rounded-full animate-pulse"></div>
 </div>
 </template>
-
-<script setup>
-
-</script>
