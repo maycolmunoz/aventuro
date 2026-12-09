@@ -1,77 +1,67 @@
 <?php
 
-namespace Tests\Feature\Auth;
-
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 
-class AuthenticationTest extends TestCase
-{
-    use RefreshDatabase;
+it('authenticates users with valid credentials', function () {
+    $user = User::factory()->create();
 
-    public function test_users_can_authenticate_with_valid_credentials(): void
-    {
-        $user = User::factory()->create();
+    $response = $this->postJson('/api/login', [
+        'email' => $user->email,
+        'password' => 'password',
+    ]);
 
-        $response = $this->postJson('/api/login', [
-            'email' => $user->email,
-            'password' => 'password',
-        ]);
+    $response
+        ->assertOk()
+        ->assertJsonPath('user.id', $user->id)
+        ->assertJsonPath('user.email', $user->email)
+        ->assertJsonStructure(['user' => ['id', 'name', 'email'], 'token']);
 
-        $response
-            ->assertOk()
-            ->assertJsonPath('user.id', $user->id)
-            ->assertJsonPath('user.email', $user->email)
-            ->assertJsonStructure(['user' => ['id', 'name', 'email'], 'token']);
+    expect($response->json('token'))->toBeString();
+});
 
-        $this->assertIsString($response->json('token'));
-    }
+it('returns 401 when the password is invalid', function () {
+    $user = User::factory()->create();
 
-    public function test_users_cannot_authenticate_with_invalid_password(): void
-    {
-        $user = User::factory()->create();
+    $response = $this->postJson('/api/login', [
+        'email' => $user->email,
+        'password' => 'wrong-password',
+    ]);
 
-        $response = $this->postJson('/api/login', [
-            'email' => $user->email,
-            'password' => 'wrong-password',
-        ]);
+    $response->assertUnauthorized()->assertJson(['error' => 'Unauthorized']);
 
-        $response->assertUnauthorized()->assertJson(['error' => 'Unauthorized']);
+    $this->assertGuest('api');
+});
 
-        $this->assertGuest('api');
-    }
+it('rejects login without credentials', function () {
+    $this->postJson('/api/login', [])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['email', 'password']);
+});
 
-    public function test_login_is_rate_limited_after_five_failed_attempts(): void
-    {
-        $user = User::factory()->create();
+it('rate limits login after five failed attempts', function () {
+    $user = User::factory()->create();
 
-        for ($attempt = 0; $attempt < 5; $attempt++) {
-            $this->postJson('/api/login', [
-                'email' => $user->email,
-                'password' => 'wrong-password',
-            ])->assertUnauthorized();
-        }
-
+    for ($attempt = 0; $attempt < 5; $attempt++) {
         $this->postJson('/api/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
-        ])
-            ->assertStatus(422)
-            ->assertJsonValidationErrors('email');
+        ])->assertUnauthorized();
     }
 
-    public function test_users_can_logout_and_invalidate_their_token(): void
-    {
-        $user = User::factory()->create();
+    $this->postJson('/api/login', [
+        'email' => $user->email,
+        'password' => 'wrong-password',
+    ])
+        ->assertStatus(422)
+        ->assertJsonValidationErrors('email');
+});
 
-        $token = $this->postJson('/api/login', [
-            'email' => $user->email,
-            'password' => 'password',
-        ])->json('token');
+it('logs out and invalidates the token', function () {
+    $user = User::factory()->create();
 
-        $this->withToken($token)->postJson('/api/logout')->assertOk();
+    $token = loginToken($user);
 
-        $this->withToken($token)->getJson('/api/v1/users')->assertUnauthorized();
-    }
-}
+    $this->withToken($token)->postJson('/api/logout')->assertOk();
+
+    $this->withToken($token)->getJson('/api/v1/users')->assertUnauthorized();
+});

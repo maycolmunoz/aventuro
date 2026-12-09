@@ -20,6 +20,6 @@ class UserController
      */
     public function update(UserUpdateRequest $request)
     {
-        $request->user()->update($request->all());
+        $request->user()->update($request->validated());
     }
 }

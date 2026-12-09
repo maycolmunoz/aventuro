@@ -1,32 +1,63 @@
 <?php
 
-namespace Tests\Feature\Auth;
+it('registers a new user', function () {
+    $response = $this->postJson('/api/register', [
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ]);
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+    $response
+        ->assertOk()
+        ->assertJsonPath('user.name', 'Test User')
+        ->assertJsonPath('user.email', 'test@example.com')
+        ->assertJsonStructure(['user' => ['id', 'name', 'email'], 'token']);
 
-class RegistrationTest extends TestCase
-{
-    use RefreshDatabase;
+    expect($response->json('token'))->toBeString();
 
-    public function test_new_users_can_register(): void
-    {
-        $response = $this->postJson('/api/register', [
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-        ]);
+    $this->assertDatabaseHas('users', [
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+    ]);
+});
 
-        $response
-            ->assertOk()
-            ->assertJsonPath('user.name', 'Test User')
-            ->assertJsonPath('user.email', 'test@example.com')
-            ->assertJsonStructure(['user' => ['id', 'name', 'email'], 'token']);
+it('rejects an email that is already registered', function () {
+    $this->postJson('/api/register', [
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ])->assertOk();
 
-        $this->assertDatabaseHas('users', [
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-    }
-}
+    $response = $this->postJson('/api/register', [
+        'name' => 'Another User',
+        'email' => 'test@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ]);
+
+    $response->assertUnprocessable()->assertJsonValidationErrors('email');
+
+    $this->assertDatabaseCount('users', 1);
+});
+
+it('rejects invalid registration data', function (array $overrides, string $field) {
+    $payload = [
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+        ...$overrides,
+    ];
+
+    $response = $this->postJson('/api/register', $payload);
+
+    $response->assertUnprocessable()->assertJsonValidationErrors($field);
+
+    $this->assertDatabaseCount('users', 0);
+})->with([
+    'invalid email' => [['email' => 'not-an-email'], 'email'],
+    'weak password' => [['password' => 'short', 'password_confirmation' => 'short'], 'password'],
+    'password confirmation mismatch' => [['password_confirmation' => 'different'], 'password'],
+]);
