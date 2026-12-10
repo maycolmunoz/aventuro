@@ -36,6 +36,8 @@ export const useAuthStore = defineStore('auth', {
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
           this.toast.error('User no Update')
+        } else {
+          this.toast.error('User not updated. Please try again.')
         }
       }
         
@@ -60,8 +62,10 @@ export const useAuthStore = defineStore('auth', {
       } catch (error) {
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
-        }else{
-          this.authErrors[0] = [error.response?.data.error]
+        } else {
+          this.authErrors = [
+            error.response?.data?.error || 'Unable to sign in. Please try again.',
+          ]
         }
       }
     },
@@ -87,6 +91,8 @@ export const useAuthStore = defineStore('auth', {
       } catch (error) {
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
+        } else {
+          this.authErrors = ['Unable to create your account. Please try again.']
         }
       }
     },

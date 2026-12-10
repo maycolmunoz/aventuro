@@ -115,6 +115,7 @@ watch(
                 to="/"
                 class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
                 :class="{ 'bg-white/5 text-foreground': route.path === '/' }"
+                :aria-current="route.path === '/' ? 'page' : undefined"
                 @click="closeMobile"
               >
                 Home

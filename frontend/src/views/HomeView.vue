@@ -159,7 +159,7 @@ onMounted(() => {
         </p>
 
         <div class="flex justify-end sm:col-span-2">
-          <Button as-child variant="ghost" size="sm" class="text-muted-foreground hover:text-foreground">
+          <Button as-child variant="ghost" size="sm" class="text-sm font-medium text-foreground hover:text-primary">
             <RouterLink :to="{ name: 'packages' }">
               View all packages
               <ArrowRight class="size-4" />

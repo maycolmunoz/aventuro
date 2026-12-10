@@ -107,6 +107,7 @@ onUnmounted(() => {
               ? 'border-primary/40 bg-primary/15 text-primary'
               : 'border-border/70 bg-white/[0.03] text-muted-foreground hover:border-primary/30 hover:text-foreground'
           "
+          :aria-pressed="!filters.queries.categoryId"
           @click="selectCategory('')"
         >
           All
@@ -122,6 +123,7 @@ onUnmounted(() => {
               ? 'border-primary/40 bg-primary/15 text-primary'
               : 'border-border/70 bg-white/[0.03] text-muted-foreground hover:border-primary/30 hover:text-foreground'
           "
+          :aria-pressed="isActive(category)"
           @click="selectCategory(category.id)"
         >
           {{ category.name }}
