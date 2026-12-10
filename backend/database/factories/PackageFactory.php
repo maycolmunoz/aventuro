@@ -33,7 +33,7 @@ class PackageFactory extends Factory
         ];
 
         return [
-            'category_id' => Category::inRandomOrder()->pluck('id')->first(),
+            'category_id' => Category::inRandomOrder()->value('id') ?? Category::factory(),
             'title' => fake()->sentence(2),
             'description' => fake()->paragraph(),
             'slug' => fake()->unique()->slug(),

@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Package;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,6 +18,7 @@ class ItemFactory extends Factory
     public function definition(): array
     {
         return [
+            'package_id' => Package::factory(),
             'name' => fake()->sentence(5),
         ];
     }

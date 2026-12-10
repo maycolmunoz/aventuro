@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Package;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -27,6 +28,7 @@ class OfferFactory extends Factory
         $fechaFin = fake()->dateTimeBetween($fechaInicio, $fechaInicio->format('Y-m-d H:i:s').' +10 days');
 
         return [
+            'package_id' => Package::factory(),
             'discount' => random_int(5, 80),
             'start_date' => $fechaInicio,
             'end_date' => $fechaFin,
