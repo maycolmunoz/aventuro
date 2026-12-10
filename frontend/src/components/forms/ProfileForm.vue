@@ -34,11 +34,10 @@ function syncForm() {
 async function save() {
   if (saving.value) return
 
-  user.value = { ...(user.value || {}), ...form }
   saving.value = true
 
   try {
-    await updateUser()
+    await updateUser({ ...(auth.authUser || {}), ...form })
   } finally {
     saving.value = false
   }

@@ -24,10 +24,12 @@ export const useAuthStore = defineStore('auth', {
       this.authUser = data.data
     },
 
-    async updateUser() {
+    async updateUser(data = this.authUser) {
       this.authErrors = []
       try{
-        await client.put(`${url}/users`, this.authUser)
+        await client.put(`${url}/users`, data)
+        this.authUser = data
+        localStorage.setItem('user', JSON.stringify(data))
         this.toast.success('User updated')
         
       }catch(error){
