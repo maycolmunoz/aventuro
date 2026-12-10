@@ -22,3 +22,13 @@ Use Laravel's standard structure. Shared domain lives in `app/Models` and
 `app/Enums`; delivery code lives beside it under `app/`. API routes are
 registered in `routes/api.php`; `routes/web.php` only serves the API
 documentation with Scramble.
+
+## Backend conventions
+
+- Money is an integer end to end: validation, Eloquent casts, factories and
+  API output use whole currency units. Package offers apply through the end
+  of their last day.
+- Users are soft deleted so bookings and history survive account deletion.
+- API errors are always JSON, regardless of the `Accept` header.
+- API requests are throttled per user or client IP. Set `TRUSTED_PROXIES`
+  when the app runs behind a proxy so every client does not share one limit.
