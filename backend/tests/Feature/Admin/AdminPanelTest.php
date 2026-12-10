@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\BookingStatus;
+use App\Models\Booking;
 use App\Models\Package;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -129,4 +131,32 @@ it('rejects a package form without required fields', function () {
             'price',
             'image',
         ], null, 'package-resource');
+});
+
+it('updates a booking status from the admin panel', function () {
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+    $booking = Booking::factory()->create([
+        'package_id' => $package->id,
+        'status' => BookingStatus::Pending,
+    ]);
+
+    $this->actingAs($admin, 'moonshine')
+        ->put("/admin/resource/booking-resource/crud/{$booking->id}", [
+            'status' => BookingStatus::Payed->value,
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect();
+
+    expect($booking->fresh()->status)->toBe(BookingStatus::Payed);
+});
+
+it('renders the booking index with existing bookings', function () {
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+    Booking::factory()->create(['package_id' => $package->id]);
+
+    $this->actingAs($admin, 'moonshine')
+        ->get('/admin/resource/booking-resource/index-page')
+        ->assertOk();
 });

@@ -1,8 +1,10 @@
 <?php
 
+use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Models\Offer;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 
 it('returns 401 when listing bookings without a token', function () {
     $this->getJson('/api/v1/bookings')->assertUnauthorized();
@@ -188,3 +190,44 @@ it('rejects invalid booking data', function (array $overrides, string $field) {
     'phone too long' => [['phone' => '1234567890123456'], 'phone'],
     'address too long' => [['address' => str_repeat('a', 256)], 'address'],
 ]);
+
+it('rounds the discounted booking total to the nearest integer', function () {
+    $user = User::factory()->create();
+    $package = createPackage(createCategory(), ['price' => 1001]);
+
+    Offer::factory()->create([
+        'package_id' => $package->id,
+        'discount' => 50,
+        'start_date' => now()->subDay(),
+        'end_date' => now()->addDay(),
+    ]);
+
+    $this->withToken(loginToken($user))->postJson('/api/v1/bookings', [
+        'package_id' => $package->id,
+        'travel_date' => now()->addWeek()->toDateString(),
+        'quantity' => 1,
+        'phone' => '1234567890',
+        'address' => '123 Main St',
+    ])->assertCreated();
+
+    $this->assertDatabaseHas('bookings', ['total' => 501]);
+});
+
+it('casts the booking status to an enum and the travel date to a date', function () {
+    $booking = Booking::factory()->create([
+        'user_id' => User::factory()->create()->id,
+        'package_id' => createPackage(createCategory())->id,
+    ]);
+
+    expect($booking->status)->toBeInstanceOf(BookingStatus::class)
+        ->and($booking->travel_date)->toBeInstanceOf(Carbon::class);
+});
+
+it('casts offer dates to dates', function () {
+    $offer = Offer::factory()->create([
+        'package_id' => createPackage(createCategory())->id,
+    ]);
+
+    expect($offer->start_date)->toBeInstanceOf(Carbon::class)
+        ->and($offer->end_date)->toBeInstanceOf(Carbon::class);
+});

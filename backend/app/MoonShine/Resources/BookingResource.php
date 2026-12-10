@@ -73,7 +73,9 @@ class BookingResource extends ModelResource
             ID::make()->sortable(),
             BelongsTo::make('User', resource: CustomerResource::class),
             BelongsTo::make('Package', resource: PackageResource::class),
-            Text::make('Status')->badge(fn ($value) => BookingStatus::from($value)->color()),
+            Text::make('Status')->badge(
+                fn ($value) => $value instanceof BookingStatus ? $value->color() : BookingStatus::from($value)->color()
+            ),
             Date::make('Travel Date', 'travel_date')->format('d/m/y')->sortable(),
             Number::make('Quantity'),
             Number::make('Total'),

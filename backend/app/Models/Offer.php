@@ -17,6 +17,14 @@ class Offer extends Model
         'end_date',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'start_date' => 'date',
+            'end_date' => 'date',
+        ];
+    }
+
     public function package(): BelongsTo
     {
         return $this->belongsTo(Package::class);
