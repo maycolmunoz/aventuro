@@ -16,6 +16,7 @@ use MoonShine\Support\Attributes\Icon;
 use MoonShine\Support\Enums\Action;
 use MoonShine\Support\Enums\PageType;
 use MoonShine\Support\ListOf;
+use Illuminate\Validation\Rule;
 use MoonShine\UI\Components\Layout\Flex;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Text;
@@ -101,10 +102,13 @@ class CategoryResource extends ModelResource
     public function formRules(mixed $item): array
     {
         return [
-            'name' => moonshineRequest()->isMethod('post')
-                ? 'required|string|unique:categories,name'
-                : 'required|string|unique:categories,name,'.$item->id,
-            'description' => 'required|string|max:250',
+            'name' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('categories', 'name')->ignore($item?->getKey()),
+            ],
+            'description' => 'required|string|max:255',
         ];
     }
 }

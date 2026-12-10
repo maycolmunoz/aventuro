@@ -160,3 +160,90 @@ it('renders the booking index with existing bookings', function () {
         ->get('/admin/resource/booking-resource/index-page')
         ->assertOk();
 });
+
+it('rejects a category name longer than the column', function () {
+    $admin = createSuperAdmin();
+
+    $this->actingAs($admin, 'moonshine')
+        ->post('/admin/resource/category-resource/crud', [
+            'name' => str_repeat('a', 101),
+            'description' => 'Too long',
+        ])
+        ->assertSessionHasErrors('name', null, 'category-resource');
+});
+
+it('rejects a non numeric package price on update', function () {
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+
+    $this->actingAs($admin, 'moonshine')
+        ->put("/admin/resource/package-resource/crud/{$package->id}", [
+            'category_id' => $package->category_id,
+            'title' => $package->title,
+            'slug' => $package->slug,
+            'description' => $package->description,
+            'destination' => $package->destination,
+            'duration' => $package->duration,
+            'price' => 'not-a-price',
+        ])
+        ->assertSessionHasErrors('price', null, 'package-resource');
+});
+
+it('keeps the current image when updating a package without a new upload', function () {
+    Storage::fake('packages');
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory(), ['image' => '1.jpg']);
+
+    $this->actingAs($admin, 'moonshine')
+        ->put("/admin/resource/package-resource/crud/{$package->id}", [
+            'category_id' => $package->category_id,
+            'title' => $package->title,
+            'slug' => $package->slug,
+            'description' => $package->description,
+            'destination' => $package->destination,
+            'duration' => $package->duration,
+            'price' => $package->price,
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect();
+
+    expect($package->fresh()->image)->toBe('1.jpg');
+});
+
+it('rejects svg package images', function () {
+    Storage::fake('packages');
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+
+    $this->actingAs($admin, 'moonshine')
+        ->put("/admin/resource/package-resource/crud/{$package->id}", [
+            'category_id' => $package->category_id,
+            'title' => $package->title,
+            'slug' => $package->slug,
+            'description' => $package->description,
+            'destination' => $package->destination,
+            'duration' => $package->duration,
+            'price' => $package->price,
+            'image' => UploadedFile::fake()->create('image.svg', 10, 'image/svg+xml'),
+        ])
+        ->assertSessionHasErrors('image', null, 'package-resource');
+});
+
+it('rejects package images larger than two megabytes', function () {
+    Storage::fake('packages');
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+
+    $this->actingAs($admin, 'moonshine')
+        ->put("/admin/resource/package-resource/crud/{$package->id}", [
+            'category_id' => $package->category_id,
+            'title' => $package->title,
+            'slug' => $package->slug,
+            'description' => $package->description,
+            'destination' => $package->destination,
+            'duration' => $package->duration,
+            'price' => $package->price,
+            'image' => UploadedFile::fake()->image('large.jpg')->size(3000),
+        ])
+        ->assertSessionHasErrors('image', null, 'package-resource');
+});
