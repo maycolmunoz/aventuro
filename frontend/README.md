@@ -1,6 +1,6 @@
 # Aventuro Frontend
 
-Vue 3 SPA with Vite, Pinia, Tailwind CSS and DaisyUI.
+Vue 3 SPA with Vite, Pinia, Tailwind CSS 4, shadcn-vue and Reka UI. Dark-only interface with Manrope.
 
 ## Requirements
 
@@ -28,11 +28,14 @@ CORS rejects requests from the dev server.
 | `npm run dev` | Start the development server |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Preview the production build |
+| `npm test` | Unit tests for shared helpers |
 
 ## Structure
 
 - `src/views/` — pages
 - `src/components/` — layouts, forms, items, common UI
+- `src/components/ui/` — shadcn-vue primitives (JavaScript)
+- `src/lib/` — formatting and UI helpers
 - `src/stores/` — Pinia stores
 - `src/router/` — routes and auth guard
 - `src/utils/client.js` — Axios client and JWT header
