@@ -1,3 +1,4 @@
+import '@fontsource-variable/manrope'
 import './assets/main.css'
 
 import { createApp } from 'vue'
@@ -14,6 +15,10 @@ const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
-app.use(Toast)
+app.use(Toast, {
+  position: 'bottom-right',
+  timeout: 3200,
+  closeOnClick: true,
+})
 
 app.mount('#app')

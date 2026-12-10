@@ -1,4 +1,161 @@
-@import "tailwindcss";
-@plugin "daisyui"{
-    themes: light --default, dark --prefersdark, business;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #060b14;
+  --foreground: #e8eef8;
+  --card: #0c1524;
+  --card-foreground: #e8eef8;
+  --popover: #0f1a2b;
+  --popover-foreground: #e8eef8;
+  --primary: #2dd4bf;
+  --primary-foreground: #04211e;
+  --secondary: #16233a;
+  --secondary-foreground: #e8eef8;
+  --muted: #0f1a2b;
+  --muted-foreground: #93a4bd;
+  --accent: #16283f;
+  --accent-foreground: #e8eef8;
+  --destructive: #f87171;
+  --destructive-foreground: #2a0a0a;
+  --border: #1b2940;
+  --input: #1e2d47;
+  --ring: #2dd4bf;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(
+        1100px 520px at 78% -8%,
+        color-mix(in oklab, var(--primary) 9%, transparent),
+        transparent 65%
+      ),
+      radial-gradient(
+        900px 480px at 8% 0%,
+        color-mix(in oklab, #38bdf8 6%, transparent),
+        transparent 60%
+      );
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 30%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--input);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.Vue-Toastification__toast {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8);
+  font-family: var(--font-sans);
+}
+
+.Vue-Toastification__toast--success,
+.Vue-Toastification__toast--info,
+.Vue-Toastification__toast--warning,
+.Vue-Toastification__toast--error {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.Vue-Toastification__toast--success {
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+.Vue-Toastification__toast--error {
+  border-color: color-mix(in oklab, var(--destructive) 45%, transparent);
+}
+
+.Vue-Toastification__close-button {
+  color: var(--muted-foreground);
 }
