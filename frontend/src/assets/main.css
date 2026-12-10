@@ -82,9 +82,9 @@
         color-mix(in oklab, var(--primary) 12%, transparent),
         transparent 65%
       ),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' fill='none' stroke='%23d8a25a' stroke-opacity='.5' stroke-width='1'%3E%3Cellipse cx='120' cy='120' rx='90' ry='55' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='120' cy='120' rx='70' ry='40' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='120' cy='120' rx='50' ry='26' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='400' cy='390' rx='100' ry='60' transform='rotate(14 400 390)'/%3E%3Cellipse cx='400' cy='390' rx='78' ry='45' transform='rotate(14 400 390)'/%3E%3Cellipse cx='400' cy='390' rx='56' ry='30' transform='rotate(14 400 390)'/%3E%3Cpath d='M-20 270c120-90 260 90 380-10s180-40 200 20'/%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' fill='none' stroke='%23d8a25a' stroke-opacity='.18' stroke-width='1'%3E%3Cellipse cx='120' cy='120' rx='90' ry='55' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='120' cy='120' rx='70' ry='40' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='120' cy='120' rx='50' ry='26' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='400' cy='390' rx='100' ry='60' transform='rotate(14 400 390)'/%3E%3Cellipse cx='400' cy='390' rx='78' ry='45' transform='rotate(14 400 390)'/%3E%3Cellipse cx='400' cy='390' rx='56' ry='30' transform='rotate(14 400 390)'/%3E%3Cpath d='M-20 270c120-90 260 90 380-10s180-40 200 20'/%3E%3C/svg%3E");
     background-repeat: no-repeat, repeat;
-    background-size: auto, 560px 560px;
+    background-size: auto, 640px 640px;
   }
 
   ::selection {

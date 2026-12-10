@@ -1,37 +1,38 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink, useRouter } from 'vue-router'
-import { Compass, MapPin, Search, ShieldCheck, Sparkles, Clock } from '@lucide/vue'
+import { ArrowRight, Clock, Compass, MapPin, Search, ShieldCheck } from '@lucide/vue'
 import client from '@/utils/client'
 import { useFilterStore } from '@/stores/filter'
 import { uniqueByName } from '@/lib/utils'
-import FeaturedPackageCard from '@/components/items/FeaturedPackageCard.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+
+const WorldMap = defineAsyncComponent(() => import('@/components/map/WorldMap.vue'))
 
 const router = useRouter()
 const filters = useFilterStore()
 const { categories } = storeToRefs(filters)
 
-const packages = ref([])
+const countries = ref([])
 const loading = ref(true)
 const error = ref(false)
 const query = ref('')
 
 const popularCategories = computed(() => uniqueByName(categories.value).slice(0, 6))
 
-async function fetchPackages() {
+async function fetchCountries() {
   loading.value = true
   error.value = false
 
   try {
-    const response = await client.get('/api/v1/packages')
-    packages.value = (response.data.list ?? []).slice(0, 4)
+    const response = await client.get('/api/v1/countries')
+    countries.value = response.data ?? []
   } catch {
     error.value = true
-    packages.value = []
+    countries.value = []
   } finally {
     loading.value = false
   }
@@ -46,8 +47,12 @@ function browseCategory(categoryId) {
   router.push({ name: 'packages', query: { categoryId } })
 }
 
+function selectCountry(code) {
+  router.push({ name: 'packages', query: { countryCode: code } })
+}
+
 onMounted(() => {
-  fetchPackages()
+  fetchCountries()
   filters.getCategories().catch(() => {})
 })
 </script>
@@ -55,25 +60,27 @@ onMounted(() => {
 <template>
   <section class="relative overflow-hidden">
     <div
-      class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:px-8 lg:py-10"
+      class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 lg:px-8 lg:py-10"
     >
-      <div class="relative z-10">
+      <div class="relative z-10 min-w-0">
         <p
-          class="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary"
+          class="mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary"
         >
-          <Sparkles class="size-3.5" />
-          Curated travel
+          <span class="h-px w-6 bg-primary/60" />
+          Atlas of journeys
+          <span class="size-1 rounded-full bg-coral" />
         </p>
 
         <h1
-          class="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl"
+          class="max-w-xl font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl xl:text-6xl"
         >
-          Explore beyond
-          <span class="text-primary">the horizon.</span>
+          The world,
+          <span class="italic text-primary">curated.</span>
         </h1>
 
         <p class="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-          Hand-picked trips to extraordinary places. Find yours, book in minutes.
+          Hand-picked journeys, local guides and stays worth the detour. Pick a country on the
+          atlas and start there.
         </p>
 
         <form class="mt-7 flex max-w-md gap-2" @submit.prevent="search">
@@ -100,7 +107,7 @@ onMounted(() => {
             v-for="category in popularCategories"
             :key="category.id"
             type="button"
-            class="rounded-full border border-border/70 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+            class="rounded-full border border-border/70 bg-secondary/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             @click="browseCategory(category.id)"
           >
             {{ category.name }}
@@ -123,49 +130,65 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <template v-if="loading">
-          <Skeleton
-            v-for="index in 4"
-            :key="`skeleton-${index}`"
-            class="aspect-[4/3] rounded-2xl bg-primary/10"
-          />
-        </template>
+      <div class="relative min-w-0">
+        <div
+          v-if="loading"
+          class="rounded-3xl border border-border/70 bg-card/50 p-5"
+          aria-hidden="true"
+        >
+          <div class="flex items-center justify-between">
+            <Skeleton class="h-8 w-36 bg-primary/10" />
+            <Skeleton class="h-7 w-28 rounded-full bg-primary/10" />
+          </div>
+          <Skeleton class="mt-5 aspect-[2/1] w-full rounded-2xl bg-primary/10" />
+          <Skeleton class="mt-4 h-4 w-40 bg-primary/10" />
+        </div>
 
         <div
           v-else-if="error"
-          class="flex flex-col items-start justify-center gap-3 rounded-2xl border border-border/70 bg-card p-6 sm:col-span-2"
+          class="flex flex-col items-start justify-center gap-3 rounded-3xl border border-border/70 bg-card p-6"
         >
-          <p class="text-sm font-semibold">We couldn't load the featured escapes.</p>
+          <p class="font-display text-xl">The atlas is unavailable.</p>
           <p class="text-sm text-muted-foreground">
             Check your connection and try again, or browse the full catalogue.
           </p>
-          <Button variant="outline" size="sm" @click="fetchPackages">Try again</Button>
+          <div class="mt-2 flex gap-2">
+            <Button variant="outline" size="sm" @click="fetchCountries">Try again</Button>
+            <Button as-child variant="ghost" size="sm">
+              <RouterLink :to="{ name: 'packages' }">
+                Browse packages
+                <ArrowRight class="size-4" />
+              </RouterLink>
+            </Button>
+          </div>
         </div>
 
-        <template v-else-if="packages.length">
-          <FeaturedPackageCard
-            v-for="pack in packages"
-            :key="pack.id"
-            :pack="pack"
-          />
-        </template>
-
-        <p
-          v-else
-          class="rounded-2xl border border-border/70 bg-card p-6 text-sm text-muted-foreground sm:col-span-2"
+        <div
+          v-else-if="!countries.length"
+          class="flex flex-col items-start justify-center gap-3 rounded-3xl border border-border/70 bg-card p-6"
         >
-          New escapes are on the way. Browse the full catalogue to see what's available.
-        </p>
-
-        <div class="flex justify-end sm:col-span-2">
-          <Button as-child variant="ghost" size="sm" class="text-sm font-medium text-foreground hover:text-primary">
-            <RouterLink :to="{ name: 'packages' }">
-              View all packages
-              <ArrowRight class="size-4" />
-            </RouterLink>
+          <p class="font-display text-xl">New destinations are being charted.</p>
+          <p class="text-sm text-muted-foreground">
+            The atlas is empty for now. Browse the catalogue to see every available escape.
+          </p>
+          <Button as-child variant="outline" size="sm" class="mt-2">
+            <RouterLink :to="{ name: 'packages' }">Browse packages</RouterLink>
           </Button>
         </div>
+
+        <Suspense v-else>
+          <WorldMap :countries="countries" @select="selectCountry" />
+          <template #fallback>
+            <div class="rounded-3xl border border-border/70 bg-card/50 p-5" aria-hidden="true">
+              <div class="flex items-center justify-between">
+                <Skeleton class="h-8 w-36 bg-primary/10" />
+                <Skeleton class="h-7 w-28 rounded-full bg-primary/10" />
+              </div>
+              <Skeleton class="mt-5 aspect-[2/1] w-full rounded-2xl bg-primary/10" />
+              <Skeleton class="mt-4 h-4 w-40 bg-primary/10" />
+            </div>
+          </template>
+        </Suspense>
       </div>
     </div>
   </section>
