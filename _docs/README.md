@@ -5,10 +5,6 @@
 - [Backend setup](../backend/README.md)
 - [Frontend setup](../frontend/README.md)
 
-## Architecture
-
-- [Architecture overview](architecture.md)
-
 ## Stack
 
 | Category | Technology |
@@ -20,9 +16,7 @@
 
 ## Database
 
-![Database diagram](./back/aventuroDB.webp)
-
-Source: [`aventuroDB.drawio`](./back/aventuroDB.drawio)
+See [Database schema](back/database.md).
 
 ## Routes
 

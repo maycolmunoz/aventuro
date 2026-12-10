@@ -75,6 +75,6 @@ vendor/bin/sail bin pint --test
 
 Without Sail, use `php artisan test` and `vendor/bin/pint --test`.
 
-See [Architecture](../_docs/architecture.md) and [AGENTS.md](AGENTS.md) for
-AI-assisted development guidelines. Laravel Boost is optional for running
-the app.
+See [AGENTS.md](AGENTS.md) for AI-assisted development guidelines and
+[`_docs/`](../_docs/README.md) for project documentation. Laravel Boost is
+optional for running the app.
