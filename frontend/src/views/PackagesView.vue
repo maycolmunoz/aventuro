@@ -31,6 +31,7 @@ async function fetchPackages() {
         page: route.query.page || 1,
         q: route.query.q,
         'categoryId[eq]': route.query.categoryId,
+        'countryCode[eq]': route.query.countryCode,
       },
     })
 

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Search, X } from '@lucide/vue'
+import { Search, MapPin, X } from '@lucide/vue'
 import { useFilterStore } from '@/stores/filter'
 import { uniqueByName } from '@/lib/utils'
 import { Input } from '@/components/ui/input'
@@ -19,7 +19,15 @@ const filters = useFilterStore()
 let searchTimer
 
 const categoryOptions = computed(() => uniqueByName(filters.categories))
-const hasFilters = computed(() => Boolean(filters.queries.q) || Boolean(filters.queries.categoryId))
+const activeCountry = computed(() =>
+  filters.countries.find((country) => country.code === filters.queries.countryCode),
+)
+const hasFilters = computed(
+  () =>
+    Boolean(filters.queries.q) ||
+    Boolean(filters.queries.categoryId) ||
+    Boolean(filters.queries.countryCode),
+)
 
 function isActive(category) {
   return String(filters.queries.categoryId) === String(category.id)
@@ -28,6 +36,7 @@ function isActive(category) {
 function syncFromRoute(query) {
   filters.queries.q = typeof query.q === 'string' ? query.q : ''
   filters.queries.categoryId = query.categoryId ? String(query.categoryId) : ''
+  filters.queries.countryCode = query.countryCode ? String(query.countryCode) : ''
 }
 
 function clearTimer() {
@@ -59,6 +68,7 @@ watch(() => route.query, syncFromRoute, { immediate: true })
 
 onMounted(() => {
   filters.getCategories().catch(() => {})
+  filters.getCountries().catch(() => {})
 })
 
 onUnmounted(() => {
@@ -127,6 +137,18 @@ onUnmounted(() => {
           @click="selectCategory(category.id)"
         >
           {{ category.name }}
+        </button>
+
+        <button
+          v-if="filters.queries.countryCode"
+          type="button"
+          class="flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary"
+          :aria-label="`Remove ${activeCountry?.name || filters.queries.countryCode} filter`"
+          @click="filters.clearCountry()"
+        >
+          <MapPin class="size-3" />
+          {{ activeCountry?.name || filters.queries.countryCode }}
+          <X class="size-3" />
         </button>
 
         <button
