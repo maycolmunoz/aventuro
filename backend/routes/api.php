@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\BookingController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\CountryController;
 use App\Http\Controllers\Api\V1\PackageController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::apiResource('/categories', CategoryController::class)->only('index');
+
+    Route::apiResource('/countries', CountryController::class)->only('index');
 
     Route::apiResource('/bookings', BookingController::class)->only('index', 'store')
         ->middleware('auth:api');
