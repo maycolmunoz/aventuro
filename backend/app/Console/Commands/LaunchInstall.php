@@ -18,7 +18,7 @@ class LaunchInstall extends Command
      *
      * @var string
      */
-    protected $description = 'Install and configure moonshine launch package';
+    protected $description = 'Install and fully prepare the backend: app key, JWT secret, storage link, migrations, permissions, and super admin user';
 
     /**
      * Execute the console command.
@@ -28,9 +28,19 @@ class LaunchInstall extends Command
         $this->info('🔧 Generating application key...');
         $this->call('key:generate');
 
+        $this->info('🔑 Generating JWT secret...');
+        $this->call('jwt:secret', [
+            '--always-no' => true,
+        ]);
+
         $this->info('📦 Running migrations...');
         $this->call('migrate', [
             '--seed' => true,
+        ]);
+
+        $this->info('🔗 Linking storage...');
+        $this->call('storage:link', [
+            '--force' => true,
         ]);
 
         $this->info('🔐 Generating permissions...');
@@ -39,6 +49,6 @@ class LaunchInstall extends Command
         $this->info('👤 Creating Super Admin user...');
         $this->call('moonshine-rbac:user');
 
-        $this->info('✅ Moonlaunch installed successfully.');
+        $this->info('✅ Backend installed and ready.');
     }
 }

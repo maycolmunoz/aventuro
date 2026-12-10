@@ -19,7 +19,6 @@ class Package extends Model
         'slug',
         'image',
         'price',
-        'destination',
         'country_code',
         'duration',
     ];
@@ -46,18 +45,19 @@ class Package extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function priced()
+    public function priced(): ?int
     {
         if ($offer = $this->offer) {
             $start = $offer->start_date;
             $end = $offer->end_date;
 
-            if (now()->between($start, $end, false)) {
-                return intval($this->price - (($offer->discount * $this->price) / 100));
-            } else {
-                return null;
+            if (now()->betweenIncluded($start, $end->copy()->endOfDay())) {
+                return (int) round($this->price - (($offer->discount * $this->price) / 100));
             }
+
+            return null;
         }
 
+        return null;
     }
 }

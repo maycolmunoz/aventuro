@@ -21,6 +21,7 @@ use MoonShine\Support\Enums\PageType;
 use MoonShine\UI\Components\Layout\Column;
 use MoonShine\UI\Components\Layout\Flex;
 use MoonShine\UI\Components\Layout\Grid;
+use MoonShine\UI\Fields\File;
 use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Image;
 use MoonShine\UI\Fields\Number;
@@ -64,7 +65,7 @@ class PackageResource extends ModelResource
             ID::make()->sortable(),
             BelongsTo::make('Category', resource: CategoryResource::class)->badge('primary'),
             Text::make('Title'),
-            Text::make('Destination'),
+            Text::make('Country', 'country_code', formatted: fn ($item) => config("countries.{$item->country_code}.name") ?? $item->country_code),
             Text::make('Duration', formatted: fn ($item) => $item->duration.' days'),
             Text::make('Price'),
             Text::make('Items', 'items_count'),
@@ -82,19 +83,23 @@ class PackageResource extends ModelResource
                     BelongsTo::make('Category', 'category', resource: CategoryResource::class),
                     Text::make('Title')->reactive(lazy: true),
                     Slug::make('Slug')->from('title')->live(lazy: true)->unique(),
-                    Text::make('Destination'),
                 ])->columnSpan(6),
 
                 Column::make([
-                    Image::make('Image')->disk('packages'),
+                    Image::make('Image')
+                        ->disk('packages')
+                        ->remainingValuesResolver(fn (File $field) => collect(
+                            request()->input($field->getHiddenRemainingValuesKey())
+                        )->filter()->whenEmpty(
+                            fn () => collect(array_filter([$field->toValue()]))
+                        )),
                     Flex::make([
                         Number::make('Duration')->min(5)->max(31)->buttons(),
                         Number::make('Price'),
                     ]),
                     Select::make('Country', 'country_code')
                         ->options($this->countryOptions())
-                        ->searchable()
-                        ->nullable(),
+                        ->searchable(),
                 ])->columnSpan(6),
             ]),
             Textarea::make('Description'),
@@ -109,7 +114,6 @@ class PackageResource extends ModelResource
             ID::make(),
             BelongsTo::make('Category', resource: CategoryResource::class)->badge('primary'),
             Text::make('Title'),
-            Text::make('Destination'),
             Select::make('Country', 'country_code')->options($this->countryOptions()),
             Text::make('Duration', formatted: fn ($item) => $item->duration.' days'),
             Text::make('Price'),
@@ -135,14 +139,14 @@ class PackageResource extends ModelResource
     {
         return $builder->withCount('items')
             ->withCount(['offer' => function ($query) {
-                $query->where('start_date', '<', now())
-                    ->where('end_date', '>', now());
+                $query->whereDate('start_date', '<=', today())
+                    ->whereDate('end_date', '>=', today());
             }]);
     }
 
     public function search(): array
     {
-        return ['id', 'title', 'destination'];
+        return ['id', 'title'];
     }
 
     /**
@@ -161,30 +165,15 @@ class PackageResource extends ModelResource
      */
     public function formRules(mixed $item): array
     {
-        if (moonshineRequest()->method() == 'PUT') {
-            return [
-                'category_id' => 'required|integer|exists:categories,id',
-                'title' => 'required|string|max:50',
-                'slug' => 'nullable|string|max:255',
-                'description' => 'required|string|max:1000',
-                'destination' => 'required|string|max:255',
-                'country_code' => ['nullable', 'string', Rule::in(array_keys(config('countries')))],
-                'duration' => 'required|integer|max:255',
-                'price' => 'required',
-                'image' => 'nullable|mimes:jpg,svg,png',
-            ];
-        }
-
         return [
             'category_id' => 'required|integer|exists:categories,id',
             'title' => 'required|string|max:50',
             'slug' => 'nullable|string|max:255',
             'description' => 'required|string|max:1000',
-            'destination' => 'required|string|max:255',
-            'country_code' => ['nullable', 'string', Rule::in(array_keys(config('countries')))],
-            'duration' => 'required|integer|max:255',
-            'price' => 'required|integer',
-            'image' => 'required|mimes:jpg,svg,png',
+            'country_code' => ['required', 'string', Rule::in(array_keys(config('countries')))],
+            'duration' => 'required|integer|min:1|max:255',
+            'price' => 'required|integer|min:0|max:99999999',
+            'image' => [$item?->exists ? 'nullable' : 'required', 'image', 'max:2048'],
         ];
     }
 }

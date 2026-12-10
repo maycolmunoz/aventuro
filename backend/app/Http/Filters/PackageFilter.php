@@ -7,12 +7,13 @@ class PackageFilter extends ApiFilters
     protected array $safeParams = [
         'title' => ['eq'],
         'price' => ['eq', 'lt', 'gt'],
-        'destination' => ['eq'],
+        'countryCode' => ['eq'],
         'duration' => ['eq', 'gt', 'lt'],
         'categoryId' => ['eq'],
     ];
 
     protected array $columnMap = [
         'categoryId' => 'category_id',
+        'countryCode' => 'country_code',
     ];
 }

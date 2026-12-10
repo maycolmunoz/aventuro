@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Filters\PackageFilter;
 use App\Models\Item;
 use App\Models\Offer;
 use App\Models\Package;
+use Illuminate\Http\Request;
 
 it('paginates packages with nine per page', function () {
     $category = createCategory();
@@ -46,10 +48,18 @@ it('filters packages by price range', function () {
         ->assertJsonPath('list.0.title', 'Mid');
 });
 
-it('searches packages by title or destination', function (string $term, string $expectedTitle) {
+it('searches packages by title, description or country', function (string $term, string $expectedTitle) {
     $category = createCategory();
-    createPackage($category, ['title' => 'Beach Paradise', 'destination' => 'Cancun']);
-    createPackage($category, ['title' => 'Mountain Escape', 'destination' => 'Cusco']);
+    createPackage($category, [
+        'title' => 'Beach Paradise',
+        'description' => 'Sunny coast',
+        'country_code' => 'MX',
+    ]);
+    createPackage($category, [
+        'title' => 'Mountain Escape',
+        'description' => 'Andes trek',
+        'country_code' => 'PE',
+    ]);
 
     $response = $this->getJson('/api/v1/packages?q='.$term);
 
@@ -59,8 +69,20 @@ it('searches packages by title or destination', function (string $term, string $
         ->assertJsonPath('list.0.title', $expectedTitle);
 })->with([
     'title' => ['Beach', 'Beach Paradise'],
-    'destination' => ['Cusco', 'Mountain Escape'],
+    'description' => ['Andes', 'Mountain Escape'],
+    'country' => ['Mexico', 'Beach Paradise'],
 ]);
+
+it('filters packages by country code', function () {
+    $category = createCategory();
+    createPackage($category, ['title' => 'Mexico', 'country_code' => 'MX']);
+    createPackage($category, ['title' => 'Peru', 'country_code' => 'PE']);
+
+    $this->getJson('/api/v1/packages?countryCode[eq]=MX')
+        ->assertOk()
+        ->assertJsonCount(1, 'list')
+        ->assertJsonPath('list.0.title', 'Mexico');
+});
 
 it('returns a package by slug with its items and offer', function () {
     $category = createCategory();
@@ -112,24 +134,47 @@ it('returns the country and its map coordinates', function () {
 
     $response
         ->assertOk()
+        ->assertJsonPath('package.country', $country['name'])
         ->assertJsonPath('package.country_code', 'MX')
         ->assertJsonPath('package.latitude', $country['latitude'])
-        ->assertJsonPath('package.longitude', $country['longitude']);
-});
-
-it('returns null coordinates when the package has no country', function () {
-    $category = createCategory();
-    createPackage($category, ['slug' => 'no-country', 'country_code' => null]);
-
-    $response = $this->getJson('/api/v1/packages/no-country');
-
-    $response
-        ->assertOk()
-        ->assertJsonPath('package.country_code', null)
-        ->assertJsonPath('package.latitude', null)
-        ->assertJsonPath('package.longitude', null);
+        ->assertJsonPath('package.longitude', $country['longitude'])
+        ->assertJsonMissingPath('package.destination');
 });
 
 it('returns 404 for an unknown package slug', function () {
     $this->getJson('/api/v1/packages/does-not-exist')->assertNotFound();
+});
+
+it('rejects a non-string search term', function () {
+    $this->getJson('/api/v1/packages?q[]=beach')
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('q');
+});
+
+it('rejects a search term longer than one hundred characters', function () {
+    $this->getJson('/api/v1/packages?q='.str_repeat('a', 101))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('q');
+});
+
+it('ignores malformed filter values instead of failing', function () {
+    $category = createCategory();
+    createPackage($category);
+
+    $this->getJson('/api/v1/packages?price[gt][]=1')
+        ->assertOk()
+        ->assertJsonCount(1, 'list');
+
+    $request = Request::create('/api/v1/packages', 'GET', ['price' => ['gt' => [1]]]);
+
+    expect((new PackageFilter)->transform($request))->toBe([]);
+});
+
+it('returns all packages when the search term is blank', function () {
+    $category = createCategory();
+    createPackage($category);
+
+    $this->getJson('/api/v1/packages?q=%20')
+        ->assertOk()
+        ->assertJsonCount(1, 'list');
 });

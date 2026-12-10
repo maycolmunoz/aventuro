@@ -14,16 +14,48 @@ Laravel API and MoonShine admin panel.
 cp .env.example .env
 composer install
 # Create the `aventuro` database or adjust DB_* in .env
-php artisan jwt:secret
 php artisan launch:install
-php artisan storage:link
 ```
 
-`launch:install` generates `APP_KEY`, runs migrations and seeders, creates
+All commands also work through Sail (`vendor/bin/sail artisan ...`,
+`vendor/bin/sail composer ...`). `docker-compose.yml` starts PHP 8.4 and
+MySQL 8.
+
+`launch:install` prepares the backend in a single step: generates `APP_KEY`
+and the JWT secret, runs migrations and seeders, links storage, creates
 permissions, and prompts for a MoonShine super admin user.
+
+## Package images
+
+Demo images are versioned in `database/seeders/images/packages` and published
+to `storage/app/public/packages` when seeding. Images uploaded from the admin
+panel live on the server only and are ignored by git.
 
 Set `FRONTEND_URL=http://localhost:5173` in `.env` so CORS allows the Vite
 dev server.
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `FRONTEND_URL` | Origin allowed by CORS (the Vite dev server in development). |
+| `JWT_SECRET` | Signing key for API tokens; `launch:install` generates it. |
+| `TRUSTED_PROXIES` | Comma-separated proxy IPs, or `*`. Set it when the app runs behind a reverse proxy or load balancer so throttling keys on the real client IP. Leave it empty when the app is exposed directly. |
+
+## API behavior
+
+- Requests are throttled per authenticated user or client IP: 60/min for
+  `/api/v1`, 20/min for login and 10/min for registration.
+- Errors are JSON even when the client does not send `Accept: application/json`.
+- Package prices are integer amounts in whole currency units; fractional
+  prices are rejected by validation.
+- Packages are located by country (`country_code`, required); the specific
+  place belongs in the title or description. Search covers title,
+  description and country name.
+- Package offers discount the price through the end of their `end_date`
+  (inclusive).
+- Users are soft deleted: their bookings survive, they cannot authenticate,
+  and their email stays reserved.
 
 ## Run
 
@@ -37,10 +69,12 @@ php artisan serve
 ## Tests and formatting
 
 ```bash
-php artisan test
-vendor/bin/pint --test
+vendor/bin/sail artisan test
+vendor/bin/sail bin pint --test
 ```
 
-See [Architecture](../_docs/architecture.md) and [AGENTS.md](AGENTS.md) for
-AI-assisted development guidelines. Laravel Boost is optional for running
-the app.
+Without Sail, use `php artisan test` and `vendor/bin/pint --test`.
+
+See [AGENTS.md](AGENTS.md) for AI-assisted development guidelines and
+[`_docs/`](../_docs/README.md) for project documentation. Laravel Boost is
+optional for running the app.

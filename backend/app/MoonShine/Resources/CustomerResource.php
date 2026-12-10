@@ -73,7 +73,7 @@ class CustomerResource extends ModelResource
         ];
     }
 
-    public function DetailFields(): iterable
+    public function detailFields(): iterable
     {
         return [
             ID::make()->sortable(),

@@ -7,6 +7,7 @@ namespace App\MoonShine\Resources;
 use App\Models\Category;
 use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Traits\Properties;
+use Illuminate\Validation\Rule;
 use MoonShine\Components\MoonShineComponent;
 use MoonShine\Fields\Field;
 use MoonShine\Laravel\Pages\Crud\DetailPage;
@@ -101,10 +102,13 @@ class CategoryResource extends ModelResource
     public function formRules(mixed $item): array
     {
         return [
-            'name' => moonshineRequest()->isMethod('post')
-                ? 'required|string|unique:categories,name'
-                : 'required|string|unique:categories,name,'.$item->id,
-            'description' => 'required|string|max:250',
+            'name' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('categories', 'name')->ignore($item?->getKey()),
+            ],
+            'description' => 'required|string|max:255',
         ];
     }
 }

@@ -19,8 +19,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('image');
             $table->decimal('price', 10, 2);
-            $table->string('destination');
-            $table->char('country_code', 2)->nullable();
+            $table->char('country_code', 2);
             $table->integer('duration');
 
             $table->timestamps();

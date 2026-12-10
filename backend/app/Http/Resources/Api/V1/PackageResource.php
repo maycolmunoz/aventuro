@@ -31,7 +31,7 @@ class PackageResource extends JsonResource
             'offer' => $this->whenLoaded('offer', fn () => [
                 'discount' => $this->offer->discount,
             ]),
-            'destination' => $this->destination,
+            'country' => $country['name'] ?? null,
             'country_code' => $this->country_code,
             'latitude' => $country['latitude'] ?? null,
             'longitude' => $country['longitude'] ?? null,

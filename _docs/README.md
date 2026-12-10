@@ -5,24 +5,18 @@
 - [Backend setup](../backend/README.md)
 - [Frontend setup](../frontend/README.md)
 
-## Architecture
-
-- [Architecture overview](architecture.md)
-
 ## Stack
 
 | Category | Technology |
 | --- | --- |
-| Backend | Laravel 12, MoonShine 4, JWT-Auth 2, Dedoc Scramble 0.13 |
+| Backend | Laravel 12, MoonShine 4, php-open-source-saver/jwt-auth 2, Dedoc Scramble 0.13 |
 | Frontend | Vue 3, Pinia 2, Vue Router 4 |
 | UI | Tailwind CSS 4, DaisyUI 5, Vite 6 |
 | Tools | PHP 8.4, MySQL 8, Node.js 20+ |
 
 ## Database
 
-![Database diagram](./back/aventuroDB.webp)
-
-Source: [`aventuroDB.drawio`](./back/aventuroDB.drawio)
+See [Database schema](back/database.md).
 
 ## Routes
 

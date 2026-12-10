@@ -14,7 +14,7 @@ class AuthenticatedSessionController
     /**
      * @unauthenticated
      */
-    public function store(LoginRequest $request)
+    public function store(LoginRequest $request): JsonResponse
     {
         $request->ensureIsNotRateLimited();
 

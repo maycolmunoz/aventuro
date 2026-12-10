@@ -8,6 +8,8 @@ use App\Models\Offer;
 use App\Models\Package;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,6 +18,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        foreach (File::files(database_path('seeders/images/packages')) as $image) {
+            Storage::disk('packages')->put($image->getFilename(), $image->getContents());
+        }
+
         User::factory(15)->create();
 
         $this->call(CategorySeeder::class);
