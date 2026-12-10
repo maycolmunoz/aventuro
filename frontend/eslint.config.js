@@ -11,4 +11,10 @@ export default [
       globals: globals.browser,
     },
   },
+  {
+    files: ['src/components/ui/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off',
+    },
+  },
 ]

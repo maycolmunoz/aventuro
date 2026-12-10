@@ -235,6 +235,26 @@ it('applies an offer through the end of its last day', function () {
     $this->assertDatabaseHas('bookings', ['total' => 900]);
 });
 
+it('formats the travel date in english for the client', function () {
+    $user = User::factory()->create();
+    $package = createPackage(createCategory());
+    $travelDate = now()->addWeek();
+
+    $token = loginToken($user);
+
+    $this->withToken($token)->postJson('/api/v1/bookings', [
+        'package_id' => $package->id,
+        'travel_date' => $travelDate->toDateString(),
+        'quantity' => 1,
+        'phone' => '1234567890',
+        'address' => '123 Main St',
+    ])->assertCreated();
+
+    $this->withToken($token)->getJson('/api/v1/bookings')
+        ->assertOk()
+        ->assertJsonPath('list.0.travel_date', $travelDate->format('l, F j, Y'));
+});
+
 it('casts the booking status to an enum and the travel date to a date', function () {
     $booking = Booking::factory()->create([
         'user_id' => User::factory()->create()->id,

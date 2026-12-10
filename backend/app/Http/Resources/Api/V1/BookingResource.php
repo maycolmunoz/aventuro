@@ -3,7 +3,6 @@
 namespace App\Http\Resources\Api\V1;
 
 use App\Models\Booking;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -25,7 +24,7 @@ class BookingResource extends JsonResource
             'status' => $this->status,
             'quantity' => $this->quantity,
             'total' => $this->total,
-            'travel_date' => Carbon::parse($this->travel_date)->isoFormat('dddd, D [de] MMMM [de] YYYY'),
+            'travel_date' => $this->travel_date->format('l, F j, Y'),
             'created_at' => $this->created_at->diffForHumans().' '.$this->created_at->format('d/m/y'),
         ];
     }

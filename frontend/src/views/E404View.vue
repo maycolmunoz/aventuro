@@ -1,25 +1,27 @@
 <script setup>
-import { RouterLink } from 'vue-router';
-
-
+import { RouterLink } from 'vue-router'
+import { Compass } from '@lucide/vue'
+import { Button } from '@/components/ui/button'
 </script>
 
 <template>
-    
-<section>
-  <!-- Container -->
-  <div class="px-5 py-16 md:px-10 md:py-16">
-    <!-- Component -->
-    <div class="flex flex-col items-center w-full max-w-3xl mx-auto text-center ">
-      <img src="/favicon.ico" alt="Logo" class="flex-none inline-block object-cover w-56 h-56 mx-auto mb-8 rounded-full shadow-2xl shadow-red-400" />
-      <h1 class="mb-4 text-4xl font-bold md:text-6xl">404 Error</h1>
-      <p class="max-w-lg mx-auto mb-5 text-sm text-gray-500 sm:text-base md:mb-6 lg:mb-8">
-        Oops! Page not found. Let's get you back on track.
+  <section class="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-16">
+    <div class="max-w-md text-center">
+      <Compass class="mx-auto mb-4 size-8 text-primary" />
+      <p class="eyebrow justify-center">Off the map</p>
+      <p class="mt-2 font-display text-7xl font-semibold tracking-tight text-primary">404</p>
+      <h1 class="mt-2 font-display text-2xl font-semibold tracking-tight">This trail ends here.</h1>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+        The page you're looking for doesn't exist or has moved. Let's get you back to the adventure.
       </p>
-      <RouterLink to="/" class="items-center inline-block px-8 py-4 font-semibold text-center text-white bg-black rounded-md shadow-2xl shadow-red-400"> Back Home </RouterLink>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <Button as-child>
+          <RouterLink to="/">Back home</RouterLink>
+        </Button>
+        <Button as-child variant="outline">
+          <RouterLink :to="{ name: 'packages' }">Browse packages</RouterLink>
+        </Button>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 </template>
-
-

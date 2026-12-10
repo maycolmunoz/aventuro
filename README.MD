@@ -9,7 +9,8 @@ It uses **JWT authentication** and offers a seamless, intuitive booking experien
 
 ## 📦 **Tech Stack**
 **Backend:** Laravel 12, MoonShine 4, JWT-Auth 2, Scramble 0.13<br>
-**Frontend:** Vue 3, Pinia 2, DaisyUI 5, Tailwind CSS 4, Vite 6
+**Frontend:** Vue 3, Pinia 2, shadcn-vue, Reka UI, Tailwind CSS 4, Vite 6, Fraunces + Manrope<br>
+**Map:** Interactive SVG world atlas (`world-atlas`, `topojson-client`, `d3-geo`)<br>
 **Tools:** PHP 8.4, MySQL 8
 
 

@@ -1,41 +1,80 @@
-import client from "@/utils/client";
-import { defineStore } from "pinia";
-import { reactive, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import client from '@/utils/client'
+import { defineStore } from 'pinia'
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
+export const useFilterStore = defineStore('filter', () => {
+  const router = useRouter()
+  const categories = ref([])
+  const countries = ref([])
+  const queries = reactive({
+    q: '',
+    categoryId: '',
+    countryCode: '',
+  })
 
-export const useFilterStore = defineStore('filter', ()=>{
+  async function getCategories() {
+    if (categories.value.length > 0) return
 
-    const router = useRouter()
-    const route = useRoute()
-    const categories = ref([]);
-    const queries = reactive({
-        page: 1,
-        q: '',
-        categoryId: ''
-    })
-
-    async function getCategories(){
-        if(sessionStorage.getItem('categories')){
-            categories.value = JSON.parse(sessionStorage.getItem('categories'));
-            return 
-        }
-        const res = await client.get('/api/v1/categories')
-
-        categories.value = res.data;
-        sessionStorage.setItem('categories', JSON.stringify(res.data))
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('categories') || 'null')
+      if (Array.isArray(cached) && cached.length > 0) {
+        categories.value = cached
+        return
+      }
+    } catch {
+      // Ignore malformed cache and fetch fresh data.
     }
 
-    function navigate(){
-        if(route.name === 'bookings'){
-            router.push({name: route.name, query: {page: queries.page}})
-            return
-        }
-        router.push({name: route.name, query: queries})
+    const response = await client.get('/api/v1/categories')
+    categories.value = response.data ?? []
+    sessionStorage.setItem('categories', JSON.stringify(categories.value))
+  }
+
+  async function getCountries() {
+    if (countries.value.length > 0) return
+
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('countries') || 'null')
+      if (Array.isArray(cached) && cached.length > 0) {
+        countries.value = cached
+        return
+      }
+    } catch {
+      // Ignore malformed cache and fetch fresh data.
     }
 
+    const response = await client.get('/api/v1/countries')
+    countries.value = response.data ?? []
+    sessionStorage.setItem('countries', JSON.stringify(countries.value))
+  }
 
+  function navigate() {
+    const query = {}
+    const term = queries.q.trim()
 
-    return {getCategories, navigate, categories, queries}
+    if (term) query.q = term
+    if (queries.categoryId !== '' && queries.categoryId != null) {
+      query.categoryId = queries.categoryId
+    }
+    if (queries.countryCode) {
+      query.countryCode = queries.countryCode
+    }
 
+    router.push({ name: 'packages', query })
+  }
+
+  function reset() {
+    queries.q = ''
+    queries.categoryId = ''
+    queries.countryCode = ''
+    router.push({ name: 'packages' })
+  }
+
+  function clearCountry() {
+    queries.countryCode = ''
+    navigate()
+  }
+
+  return { getCategories, getCountries, navigate, reset, clearCountry, categories, countries, queries }
 })

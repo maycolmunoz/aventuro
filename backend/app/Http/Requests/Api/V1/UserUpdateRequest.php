@@ -4,7 +4,6 @@ namespace App\Http\Requests\Api\V1;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
 
 class UserUpdateRequest extends FormRequest
 {
@@ -27,7 +26,7 @@ class UserUpdateRequest extends FormRequest
             return [
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'string', 'lowercase', 'email', 'max:255',
-                    'unique:users,email,'.Auth::id()],
+                    'unique:users,email,'.$this->user()->id],
                 'phone' => ['nullable', 'string', 'max:20', 'min:10'],
                 'address' => ['nullable', 'string', 'max:255'],
             ];
@@ -35,7 +34,7 @@ class UserUpdateRequest extends FormRequest
             return [
                 'name' => ['sometimes', 'string', 'max:255'],
                 'email' => ['sometimes', 'string', 'lowercase', 'email', 'max:255',
-                    'unique:users,email,'.Auth::id()],
+                    'unique:users,email,'.$this->user()->id],
                 'phone' => ['sometimes', 'string', 'max:20', 'min:10'],
                 'address' => ['sometimes', 'string', 'max:255'],
             ];

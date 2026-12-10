@@ -5,9 +5,17 @@ import { useToast } from 'vue-toastification'
 
 const url = '/api/v1'
 
+function readStoredUser() {
+  try {
+    return JSON.parse(localStorage.getItem('user'))
+  } catch {
+    return null
+  }
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-    authUser: JSON.parse(localStorage.getItem('user') || null),
+    authUser: readStoredUser(),
     authErrors: [],
     toast: useToast(),
     authToken: localStorage.getItem('token') || null,
@@ -22,18 +30,23 @@ export const useAuthStore = defineStore('auth', {
     async getUser() {
       const data = await client.get(`${url}/users`)
       this.authUser = data.data
+      localStorage.setItem('user', JSON.stringify(this.authUser))
     },
 
-    async updateUser() {
+    async updateUser(data = this.authUser) {
       this.authErrors = []
       try{
-        await client.put(`${url}/users`, this.authUser)
-        this.toast.success('User updated')
+        await client.put(`${url}/users`, data)
+        this.authUser = data
+        localStorage.setItem('user', JSON.stringify(data))
+        this.toast.success('Profile updated')
         
       }catch(error){
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
-          this.toast.error('User no Update')
+          this.toast.error('Please check the highlighted fields.')
+        } else {
+          this.toast.error('Profile not updated. Please try again.')
         }
       }
         
@@ -58,8 +71,12 @@ export const useAuthStore = defineStore('auth', {
       } catch (error) {
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
-        }else{
-          this.authErrors[0] = [error.response?.data.error]
+        } else {
+          this.authErrors = [
+            error.response?.data?.error ||
+              error.response?.data?.message ||
+              'Unable to sign in. Please try again.',
+          ]
         }
       }
     },
@@ -85,14 +102,23 @@ export const useAuthStore = defineStore('auth', {
       } catch (error) {
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
+        } else {
+          this.authErrors = [
+            error.response?.data?.message || 'Unable to create your account. Please try again.',
+          ]
         }
       }
     },
 
     async handleLogout() {
-      await client.post('/api/logout')
+      try {
+        await client.post('/api/logout')
+      } catch {
+        // The token may already be invalid; clear the local session anyway.
+      }
+
       this.authUser = null
-      this.authToken = false
+      this.authToken = null
       localStorage.removeItem('user');
       localStorage.removeItem('token');
 
