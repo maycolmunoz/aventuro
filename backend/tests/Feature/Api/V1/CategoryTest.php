@@ -19,10 +19,18 @@ it('returns json errors for api routes without an accept header', function () {
         ->assertJsonStructure(['message']);
 });
 
-it('rate limits api requests', function () {
+it('rate limits api requests per forwarded client ip', function () {
     for ($attempt = 0; $attempt < 60; $attempt++) {
-        $this->getJson('/api/v1/categories')->assertOk();
+        $this->withHeader('X-Forwarded-For', '1.1.1.1')
+            ->getJson('/api/v1/categories')
+            ->assertOk();
     }
 
-    $this->getJson('/api/v1/categories')->assertStatus(429);
+    $this->withHeader('X-Forwarded-For', '2.2.2.2')
+        ->getJson('/api/v1/categories')
+        ->assertOk();
+
+    $this->withHeader('X-Forwarded-For', '1.1.1.1')
+        ->getJson('/api/v1/categories')
+        ->assertStatus(429);
 });

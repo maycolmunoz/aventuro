@@ -2,7 +2,9 @@
 
 use App\Enums\BookingStatus;
 use App\Models\Booking;
+use App\Models\Offer;
 use App\Models\Package;
+use App\MoonShine\Resources\PackageResource;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -161,6 +163,24 @@ it('renders the booking index with existing bookings', function () {
         ->assertOk();
 });
 
+it('marks an offer as active on its last day in the package index', function () {
+    $package = createPackage(createCategory());
+
+    Offer::factory()->create([
+        'package_id' => $package->id,
+        'start_date' => now()->subDay(),
+        'end_date' => now()->toDateString(),
+    ]);
+
+    $resource = new PackageResource;
+    $method = new ReflectionMethod($resource, 'modifyQueryBuilder');
+    $result = $method->invoke($resource, Package::query())
+        ->whereKey($package->id)
+        ->first();
+
+    expect($result->offer_count)->toBe(1);
+});
+
 it('creates a category from the admin panel', function () {
     $admin = createSuperAdmin();
 
@@ -184,6 +204,23 @@ it('rejects a category name longer than the column', function () {
             'description' => 'Too long',
         ])
         ->assertSessionHasErrors('name', null, 'category-resource');
+});
+
+it('rejects a fractional package price on update', function () {
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+
+    $this->actingAs($admin, 'moonshine')
+        ->put("/admin/resource/package-resource/crud/{$package->id}", [
+            'category_id' => $package->category_id,
+            'title' => $package->title,
+            'slug' => $package->slug,
+            'description' => $package->description,
+            'destination' => $package->destination,
+            'duration' => $package->duration,
+            'price' => '1999.99',
+        ])
+        ->assertSessionHasErrors('price', null, 'package-resource');
 });
 
 it('rejects a non numeric package price on update', function () {

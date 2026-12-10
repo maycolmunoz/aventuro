@@ -142,8 +142,8 @@ class PackageResource extends ModelResource
     {
         return $builder->withCount('items')
             ->withCount(['offer' => function ($query) {
-                $query->where('start_date', '<', now())
-                    ->where('end_date', '>', now());
+                $query->whereDate('start_date', '<=', today())
+                    ->whereDate('end_date', '>=', today());
             }]);
     }
 
@@ -176,7 +176,7 @@ class PackageResource extends ModelResource
             'destination' => 'required|string|max:255',
             'country_code' => ['nullable', 'string', Rule::in(array_keys(config('countries')))],
             'duration' => 'required|integer|min:1|max:255',
-            'price' => 'required|numeric|min:0',
+            'price' => 'required|integer|min:0|max:99999999',
             'image' => [$item?->exists ? 'nullable' : 'required', 'image', 'max:2048'],
         ];
     }
