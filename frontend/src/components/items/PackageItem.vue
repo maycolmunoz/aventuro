@@ -1,38 +1,80 @@
 <script setup>
-import { RouterLink } from 'vue-router';
+import { RouterLink } from 'vue-router'
+import { ArrowRight, Clock, MapPin } from '@lucide/vue'
+import { Badge } from '@/components/ui/badge'
+import { formatPrice } from '@/lib/format'
 
-defineProps(['pack'])
+defineProps({
+  pack: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 
 <template>
+  <RouterLink
+    :to="{ name: 'packages.details', params: { slug: pack.slug } }"
+    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(45,212,191,0.35)]"
+  >
+    <div class="relative aspect-[16/10] overflow-hidden bg-muted">
+      <img
+        :src="pack.image"
+        :alt="pack.title"
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent" />
 
-  <div class="antialiased text-gray-900 ">
-    <div class="border border-gray-100 bg-white/70 backdrop-blur-lg
-    overflow-hidden rounded-lg shadow-lg  w-60 h-96 shadow-indigo-300">
-      <img class="object-cover w-full h-48 object-end" :src="pack.image" alt="Home in Countryside" />
+      <Badge
+        variant="secondary"
+        class="absolute left-3 top-3 border-white/10 bg-background/70 text-foreground backdrop-blur"
+      >
+        {{ pack.category }}
+      </Badge>
+      <Badge
+        v-if="pack.priced && pack.offer?.discount"
+        variant="warning"
+        class="absolute right-3 top-3"
+      >
+        -{{ pack.offer.discount }}%
+      </Badge>
+    </div>
 
-      <div class="px-3 py-4">
-        <span class="badge badge-primary rounded-lg">{{ pack.category }}</span>
+    <div class="flex flex-1 flex-col gap-3 p-4">
+      <div class="flex items-center gap-2 text-xs text-muted-foreground">
+        <span class="flex min-w-0 items-center gap-1">
+          <MapPin class="size-3.5 shrink-0" />
+          <span class="truncate">{{ pack.country || 'Worldwide' }}</span>
+        </span>
+        <span class="size-1 shrink-0 rounded-full bg-border" />
+        <span class="flex shrink-0 items-center gap-1">
+          <Clock class="size-3.5" />
+          {{ pack.duration }}d
+        </span>
+      </div>
 
-        <RouterLink :to="{ name: 'packages.details', params: { slug: pack.slug } }">
-          <h4 class="text-lg font-semibold leading-tight truncate ">{{ pack.title }}</h4>
-        </RouterLink>
-        <div class="flex items-baseline">
+      <h3
+        class="line-clamp-2 min-h-[2.6rem] text-base font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary"
+      >
+        {{ pack.title }}
+      </h3>
 
-          <div class="text-xs font-semibold tracking-wide text-gray-600 uppercase ">
-            {{ pack.country }}<br />
-            {{ pack.duration }} days
-          </div>
-        </div>
-
-        <div class="mt-1">
-          <span>$ {{ pack.price }}</span>
-          <span v-if="pack.priced" class="badge badge-error rounded-lg mx-1" title="Discount">{{ pack.offer.discount }}%
+      <div class="mt-auto flex items-end justify-between gap-3 pt-1">
+        <div class="flex flex-col leading-none">
+          <span v-if="pack.priced" class="text-xs text-muted-foreground line-through">
+            {{ formatPrice(pack.price) }}
           </span>
-
+          <span class="text-lg font-bold tracking-tight">
+            {{ formatPrice(pack.priced || pack.price) }}
+          </span>
         </div>
-
+        <span
+          class="flex size-8 shrink-0 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors group-hover:border-primary/40 group-hover:text-primary"
+        >
+          <ArrowRight class="size-4" />
+        </span>
       </div>
     </div>
-  </div>
+  </RouterLink>
 </template>
