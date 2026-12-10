@@ -27,7 +27,7 @@ async function fetchPackage() {
     pack.value = response.data.package
   } catch (requestError) {
     if (requestError.response?.status === 404) {
-      router.push({ name: 'NotFound' })
+      router.push('/404')
       return
     }
 

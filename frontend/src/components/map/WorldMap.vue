@@ -80,10 +80,11 @@ function label(country) {
     <div class="relative bg-[radial-gradient(circle,rgba(216,162,90,0.14)_1px,transparent_1px)] bg-[length:18px_18px] p-3 sm:p-4">
       <svg
         :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
-        class="h-auto w-full"
+        class="h-auto max-h-[38vh] w-full"
         role="group"
         aria-label="World map of destinations with available trips"
         preserveAspectRatio="xMidYMid meet"
+        @mouseleave="active = null"
       >
         <path
           v-for="shape in world.countries"
@@ -114,72 +115,51 @@ function label(country) {
           <circle :cx="pin.x" :cy="pin.y" r="2.6" class="fill-coral" />
         </g>
       </svg>
-
-      <button
-        v-if="current?.featured"
-        type="button"
-        class="absolute bottom-6 left-6 hidden w-60 overflow-hidden rounded-2xl border border-primary/30 bg-background/90 text-left shadow-2xl backdrop-blur transition-colors hover:border-primary/60 sm:block"
-        @click="select(current)"
-      >
-        <span class="relative block h-24 overflow-hidden">
-          <img
-            :src="current.featured.image"
-            :alt="current.featured.title"
-            class="h-full w-full object-cover"
-            loading="lazy"
-          />
-          <span class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
-        </span>
-        <span class="block p-3">
-          <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
-            {{ current.packages }} {{ current.packages === 1 ? 'journey' : 'journeys' }} from
-            {{ formatPrice(current.from) }}
-          </span>
-          <span class="mt-1 flex items-center justify-between gap-2">
-            <span class="font-display text-lg leading-tight">{{ current.name }}</span>
-            <ArrowUpRight class="size-4 shrink-0 text-coral" />
-          </span>
-          <span class="mt-0.5 line-clamp-1 block text-xs text-muted-foreground">
-            {{ current.featured.title }}
-          </span>
-        </span>
-      </button>
     </div>
 
     <button
       v-if="current?.featured"
       type="button"
-      class="mx-4 mb-4 flex items-center gap-3 rounded-2xl border border-border/70 bg-background/50 p-3 text-left sm:hidden"
+      class="mx-4 mb-3 flex items-center gap-3 rounded-2xl border border-border/70 bg-background/50 p-3 text-left transition-colors hover:border-primary/40 sm:mx-5"
       @click="select(current)"
     >
       <img
         :src="current.featured.image"
         :alt="current.featured.title"
-        class="h-16 w-20 shrink-0 rounded-xl object-cover"
+        class="h-14 w-20 shrink-0 rounded-xl object-cover"
         loading="lazy"
       />
-      <span class="min-w-0">
+      <span class="min-w-0 flex-1">
         <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
           {{ current.packages }} {{ current.packages === 1 ? 'journey' : 'journeys' }} ·
           {{ formatPrice(current.from) }}
         </span>
-        <span class="mt-0.5 block truncate font-display text-lg">{{ current.name }}</span>
+        <span class="mt-0.5 block truncate font-display text-lg leading-tight">{{ current.name }}</span>
         <span class="block truncate text-xs text-muted-foreground">{{ current.featured.title }}</span>
       </span>
+      <ArrowUpRight class="size-4 shrink-0 text-coral" />
     </button>
 
-    <div class="flex gap-2 overflow-x-auto px-4 pb-4 scrollbar-none sm:hidden">
-      <button
-        v-for="country in countries"
-        :key="`chip-${country.code}`"
-        type="button"
-        class="flex shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-background/50 px-3 py-1.5 text-xs font-medium text-muted-foreground"
-        @click="select(country)"
-      >
-        <MapPin class="size-3 text-primary" />
-        {{ country.name }}
-      </button>
-    </div>
+    <nav
+      class="flex items-center gap-3 border-t border-border/60 px-4 py-2.5"
+      aria-label="Countries with available trips"
+    >
+      <span class="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground lg:block">
+        Destinations
+      </span>
+      <div class="flex gap-2 overflow-x-auto scrollbar-none">
+        <button
+          v-for="country in countries"
+          :key="`chip-${country.code}`"
+          type="button"
+          class="flex shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-background/50 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+          @click="select(country)"
+        >
+          <MapPin class="size-3 text-primary" />
+          {{ country.name }}
+        </button>
+      </div>
+    </nav>
 
     <div class="flex items-center justify-between border-t border-border/60 px-5 py-3">
       <p class="flex items-center gap-2 text-xs text-muted-foreground">
