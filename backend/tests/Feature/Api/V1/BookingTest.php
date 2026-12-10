@@ -213,6 +213,28 @@ it('rounds the discounted booking total to the nearest integer', function () {
     $this->assertDatabaseHas('bookings', ['total' => 501]);
 });
 
+it('applies an offer through the end of its last day', function () {
+    $user = User::factory()->create();
+    $package = createPackage(createCategory(), ['price' => 1000]);
+
+    Offer::factory()->create([
+        'package_id' => $package->id,
+        'discount' => 10,
+        'start_date' => now()->subDay(),
+        'end_date' => now()->toDateString(),
+    ]);
+
+    $this->withToken(loginToken($user))->postJson('/api/v1/bookings', [
+        'package_id' => $package->id,
+        'travel_date' => now()->addWeek()->toDateString(),
+        'quantity' => 1,
+        'phone' => '1234567890',
+        'address' => '123 Main St',
+    ])->assertCreated();
+
+    $this->assertDatabaseHas('bookings', ['total' => 900]);
+});
+
 it('casts the booking status to an enum and the travel date to a date', function () {
     $booking = Booking::factory()->create([
         'user_id' => User::factory()->create()->id,

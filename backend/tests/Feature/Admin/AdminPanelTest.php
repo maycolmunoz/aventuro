@@ -161,6 +161,20 @@ it('renders the booking index with existing bookings', function () {
         ->assertOk();
 });
 
+it('creates a category from the admin panel', function () {
+    $admin = createSuperAdmin();
+
+    $this->actingAs($admin, 'moonshine')
+        ->post('/admin/resource/category-resource/crud', [
+            'name' => 'New Category',
+            'description' => 'A new category',
+        ])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect();
+
+    $this->assertDatabaseHas('categories', ['name' => 'New Category']);
+});
+
 it('rejects a category name longer than the column', function () {
     $admin = createSuperAdmin();
 

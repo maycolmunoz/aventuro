@@ -52,7 +52,7 @@ class Package extends Model
             $start = $offer->start_date;
             $end = $offer->end_date;
 
-            if (now()->between($start, $end, false)) {
+            if (now()->betweenIncluded($start, $end->copy()->endOfDay())) {
                 return (int) round($this->price - (($offer->discount * $this->price) / 100));
             }
 

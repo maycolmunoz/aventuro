@@ -39,10 +39,6 @@ class LaunchPermissions extends Command
             ]);
         }
 
-        // $this->call('moonshine-rbac:permissions', [
-        //     'resourceName' => ''
-        // ]);
-
         $this->call('moonshine-rbac:role', [
             'name' => 'Super Admin',
             '--all-permissions' => true,
