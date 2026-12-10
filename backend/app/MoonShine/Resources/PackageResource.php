@@ -9,6 +9,7 @@ use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Pages\IndexPage;
 use App\MoonShine\Traits\Properties;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Validation\Rule;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\Laravel\Fields\Relationships\HasMany;
 use MoonShine\Laravel\Fields\Relationships\HasOne;
@@ -24,6 +25,7 @@ use MoonShine\UI\Fields\ID;
 use MoonShine\UI\Fields\Image;
 use MoonShine\UI\Fields\Number;
 use MoonShine\UI\Fields\Preview;
+use MoonShine\UI\Fields\Select;
 use MoonShine\UI\Fields\Text;
 use MoonShine\UI\Fields\Textarea;
 use Sweet1s\MoonshineRBAC\Traits\WithRolePermissions;
@@ -78,17 +80,21 @@ class PackageResource extends ModelResource
                 Column::make([
                     ID::make()->sortable(),
                     BelongsTo::make('Category', 'category', resource: CategoryResource::class),
-                    Image::make('Image')->disk('packages'),
-                    Slug::make('Slug')->from('Title')->unique(),
+                    Text::make('Title')->reactive(lazy: true),
+                    Slug::make('Slug')->from('title')->live(lazy: true)->unique(),
+                    Text::make('Destination'),
                 ])->columnSpan(6),
 
                 Column::make([
-                    Text::make('Title'),
-                    Text::make('Destination'),
+                    Image::make('Image')->disk('packages'),
                     Flex::make([
                         Number::make('Duration')->min(5)->max(31)->buttons(),
                         Number::make('Price'),
                     ]),
+                    Select::make('Country', 'country_code')
+                        ->options($this->countryOptions())
+                        ->searchable()
+                        ->nullable(),
                 ])->columnSpan(6),
             ]),
             Textarea::make('Description'),
@@ -104,6 +110,7 @@ class PackageResource extends ModelResource
             BelongsTo::make('Category', resource: CategoryResource::class)->badge('primary'),
             Text::make('Title'),
             Text::make('Destination'),
+            Select::make('Country', 'country_code')->options($this->countryOptions()),
             Text::make('Duration', formatted: fn ($item) => $item->duration.' days'),
             Text::make('Price'),
 
@@ -139,6 +146,14 @@ class PackageResource extends ModelResource
     }
 
     /**
+     * @return array<string, string>
+     */
+    private function countryOptions(): array
+    {
+        return array_map(static fn (array $country): string => $country['name'], config('countries'));
+    }
+
+    /**
      * @param  Package  $item
      * @return array<string, string[]|string>
      *
@@ -150,9 +165,10 @@ class PackageResource extends ModelResource
             return [
                 'category_id' => 'required|integer|exists:categories,id',
                 'title' => 'required|string|max:50',
-                'slug' => 'required|string|max:255|unique:packages,slug,'.$item->id,
+                'slug' => 'nullable|string|max:255',
                 'description' => 'required|string|max:1000',
                 'destination' => 'required|string|max:255',
+                'country_code' => ['nullable', 'string', Rule::in(array_keys(config('countries')))],
                 'duration' => 'required|integer|max:255',
                 'price' => 'required',
                 'image' => 'nullable|mimes:jpg,svg,png',
@@ -162,9 +178,10 @@ class PackageResource extends ModelResource
         return [
             'category_id' => 'required|integer|exists:categories,id',
             'title' => 'required|string|max:50',
-            'slug' => 'required|string|max:255|unique:packages,slug',
+            'slug' => 'nullable|string|max:255',
             'description' => 'required|string|max:1000',
             'destination' => 'required|string|max:255',
+            'country_code' => ['nullable', 'string', Rule::in(array_keys(config('countries')))],
             'duration' => 'required|integer|max:255',
             'price' => 'required|integer',
             'image' => 'required|mimes:jpg,svg,png',

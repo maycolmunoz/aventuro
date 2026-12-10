@@ -20,6 +20,7 @@ class Package extends Model
         'image',
         'price',
         'destination',
+        'country_code',
         'duration',
     ];
 

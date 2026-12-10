@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('image');
             $table->decimal('price', 10, 2);
             $table->string('destination');
+            $table->char('country_code', 2)->nullable();
             $table->integer('duration');
 
             $table->timestamps();

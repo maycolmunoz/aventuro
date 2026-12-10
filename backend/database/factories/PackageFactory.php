@@ -3,10 +3,11 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+use App\Models\Package;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Package>
+ * @extends Factory<Package>
  */
 class PackageFactory extends Factory
 {
@@ -17,6 +18,7 @@ class PackageFactory extends Factory
      */
     public function definition(): array
     {
+        $countryCode = fake()->randomElement(array_keys(config('countries')));
 
         $images = [
             '1.jpg',
@@ -37,7 +39,8 @@ class PackageFactory extends Factory
             'slug' => fake()->unique()->slug(),
             'image' => $images[random_int(0, 8)],
             'price' => fake()->randomFloat(2, 2000, 20000),
-            'destination' => fake()->country().' '.fake()->city(),
+            'destination' => config("countries.{$countryCode}.name").' '.fake()->city(),
+            'country_code' => $countryCode,
             'duration' => fake()->numberBetween(1, 30),
         ];
     }

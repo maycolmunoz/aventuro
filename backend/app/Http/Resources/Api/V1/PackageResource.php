@@ -14,6 +14,7 @@ class PackageResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $country = config('countries')[$this->country_code] ?? null;
 
         return [
             'id' => $this->id,
@@ -27,6 +28,9 @@ class PackageResource extends JsonResource
                 'discount' => $this->offer->discount,
             ]),
             'destination' => $this->destination,
+            'country_code' => $this->country_code,
+            'latitude' => $country['latitude'] ?? null,
+            'longitude' => $country['longitude'] ?? null,
             'duration' => $this->duration,
             'price' => $this->price,
             'priced' => $this->priced(),

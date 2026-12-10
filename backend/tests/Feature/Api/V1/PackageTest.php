@@ -102,6 +102,34 @@ it('returns a null offer when the package has no offer', function () {
         ->assertJsonPath('package.priced', null);
 });
 
+it('returns the country and its map coordinates', function () {
+    $category = createCategory();
+    createPackage($category, ['slug' => 'mexico', 'country_code' => 'MX']);
+
+    $country = config('countries.MX');
+
+    $response = $this->getJson('/api/v1/packages/mexico');
+
+    $response
+        ->assertOk()
+        ->assertJsonPath('package.country_code', 'MX')
+        ->assertJsonPath('package.latitude', $country['latitude'])
+        ->assertJsonPath('package.longitude', $country['longitude']);
+});
+
+it('returns null coordinates when the package has no country', function () {
+    $category = createCategory();
+    createPackage($category, ['slug' => 'no-country', 'country_code' => null]);
+
+    $response = $this->getJson('/api/v1/packages/no-country');
+
+    $response
+        ->assertOk()
+        ->assertJsonPath('package.country_code', null)
+        ->assertJsonPath('package.latitude', null)
+        ->assertJsonPath('package.longitude', null);
+});
+
 it('returns 404 for an unknown package slug', function () {
     $this->getJson('/api/v1/packages/does-not-exist')->assertNotFound();
 });
