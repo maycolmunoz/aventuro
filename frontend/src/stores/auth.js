@@ -90,9 +90,14 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async handleLogout() {
-      await client.post('/api/logout')
+      try {
+        await client.post('/api/logout')
+      } catch {
+        // The token may already be invalid; clear the local session anyway.
+      }
+
       this.authUser = null
-      this.authToken = false
+      this.authToken = null
       localStorage.removeItem('user');
       localStorage.removeItem('token');
 

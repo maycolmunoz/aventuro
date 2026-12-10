@@ -1,44 +1,182 @@
-<script setup lang="ts">
-import { RouterLink } from 'vue-router';
-import { useAuthStore } from '@/stores/auth';
-import { storeToRefs } from 'pinia';
-import DropDown from './DropDown.vue';
+<script setup>
+import { computed, ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { storeToRefs } from 'pinia'
+import { CalendarDays, Compass, LogOut, Menu, User } from '@lucide/vue'
+import { useAuthStore } from '@/stores/auth'
+import { Button } from '@/components/ui/button'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
+import { initials } from '@/lib/utils'
+import DropDown from './DropDown.vue'
 
-const {token} = storeToRefs(useAuthStore());
+const route = useRoute()
+const { token, user } = storeToRefs(useAuthStore())
+const { handleLogout } = useAuthStore()
+
+const mobileOpen = ref(false)
+
+const links = computed(() => [
+  {
+    label: 'Packages',
+    to: { name: 'packages' },
+    active: route.path.startsWith('/packages'),
+  },
+  ...(token.value
+    ? [
+        {
+          label: 'Bookings',
+          to: { name: 'bookings' },
+          active: route.path.startsWith('/bookings'),
+        },
+      ]
+    : []),
+])
+
+const userInitials = computed(() => initials(user.value?.name || 'Aventuro user'))
+
+function closeMobile() {
+  mobileOpen.value = false
+}
+
+watch(
+  () => route.fullPath,
+  () => closeMobile(),
+)
 </script>
 
 <template>
-    <header
-        class="fixed inset-x-0 top-0 z-30 w-full max-w-screen-md py-2 mx-auto border border-gray-100 shadow bg-white/80 backdrop-blur-lg md:top-2 md:rounded-3xl lg:max-w-screen-lg">
-        <div class="px-4">
-            <div class="flex items-center justify-between">
-                <div class="flex shrink-0">
-                    <RouterLink aria-current="page" class="flex items-center" to="/">
-                        <img class="w-auto h-10" src="/favicon.ico" alt="logo">
-                    </RouterLink>
-                </div>
-                <div class=" md:flex md:items-center md:justify-center md:gap-5">
-                    <RouterLink to="/packages" class="btn btn-secondary rounded-3xl">
-                        Packages
-                    </RouterLink>
-                </div>
-                <div class="flex items-center justify-end gap-3">
-                    <template v-if="!token">
-                        <RouterLink to="/register"
-                            class="btn btn-soft btn-secondary rounded-4xl">
-                            Register
-                        </RouterLink>
-                        <RouterLink to="/login"
-                            class="btn btn-soft btn-primary rounded-4xl">
-                            Login
-                        </RouterLink>
-                    </template>
-                    <template v-else>
-                          <DropDown/>
-                    </template>
-                </div>
-            </div>
-        </div>
-    </header>
+  <header class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <RouterLink to="/" class="flex shrink-0 items-center gap-2.5" aria-label="Aventuro home">
+        <span
+          class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_0_24px_-8px_var(--primary)]"
+        >
+          <Compass class="size-5" />
+        </span>
+        <span class="text-lg font-bold tracking-tight">Aventuro</span>
+      </RouterLink>
 
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <RouterLink
+          v-for="link in links"
+          :key="link.label"
+          :to="link.to"
+          class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+          :class="{ 'bg-white/5 text-foreground': link.active }"
+          :aria-current="link.active ? 'page' : undefined"
+        >
+          {{ link.label }}
+        </RouterLink>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2">
+        <template v-if="!token">
+          <Button as-child variant="ghost" size="sm" class="hidden sm:inline-flex">
+            <RouterLink :to="{ name: 'login' }">Sign in</RouterLink>
+          </Button>
+          <Button as-child size="sm" class="hidden sm:inline-flex">
+            <RouterLink :to="{ name: 'register' }">Create account</RouterLink>
+          </Button>
+        </template>
+
+        <div v-else class="hidden sm:block">
+          <DropDown />
+        </div>
+
+        <Sheet v-model:open="mobileOpen">
+          <SheetTrigger as-child>
+            <Button variant="ghost" size="icon" class="lg:hidden" aria-label="Open menu">
+              <Menu />
+            </Button>
+          </SheetTrigger>
+
+          <SheetContent side="right" class="w-80 border-border bg-background p-0">
+            <SheetHeader class="border-b border-border/70 px-5 py-4 text-left">
+              <SheetTitle class="flex items-center gap-2.5">
+                <span
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+                >
+                  <Compass class="size-4" />
+                </span>
+                Aventuro
+              </SheetTitle>
+              <SheetDescription class="sr-only">Main navigation</SheetDescription>
+            </SheetHeader>
+
+            <nav class="flex flex-col gap-1 px-3 py-4" aria-label="Mobile">
+              <RouterLink
+                to="/"
+                class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                :class="{ 'bg-white/5 text-foreground': route.path === '/' }"
+                @click="closeMobile"
+              >
+                Home
+              </RouterLink>
+              <RouterLink
+                v-for="link in links"
+                :key="link.label"
+                :to="link.to"
+                class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                :class="{ 'bg-white/5 text-foreground': link.active }"
+                :aria-current="link.active ? 'page' : undefined"
+                @click="closeMobile"
+              >
+                {{ link.label }}
+              </RouterLink>
+            </nav>
+
+            <div class="mt-auto border-t border-border/70 p-4">
+              <template v-if="!token">
+                <Button as-child variant="outline" class="mb-2 w-full">
+                  <RouterLink :to="{ name: 'login' }" @click="closeMobile">Sign in</RouterLink>
+                </Button>
+                <Button as-child class="w-full">
+                  <RouterLink :to="{ name: 'register' }" @click="closeMobile">
+                    Create account
+                  </RouterLink>
+                </Button>
+              </template>
+
+              <template v-else>
+                <div class="mb-3 flex items-center gap-3">
+                  <span
+                    class="flex size-9 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary"
+                  >
+                    {{ userInitials }}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold">{{ user?.name }}</p>
+                    <p class="truncate text-xs text-muted-foreground">{{ user?.email }}</p>
+                  </div>
+                </div>
+                <Button as-child variant="ghost" class="w-full justify-start">
+                  <RouterLink :to="{ name: 'profile' }" @click="closeMobile">
+                    <User />
+                    Profile
+                  </RouterLink>
+                </Button>
+                <Button as-child variant="ghost" class="w-full justify-start">
+                  <RouterLink :to="{ name: 'bookings' }" @click="closeMobile">
+                    <CalendarDays />
+                    My bookings
+                  </RouterLink>
+                </Button>
+                <Button variant="destructive" class="mt-2 w-full justify-start" @click="handleLogout">
+                  <LogOut />
+                  Sign out
+                </Button>
+              </template>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </div>
+  </header>
 </template>

@@ -53,6 +53,11 @@ const router = createRouter({
           component: ProfileView,
           meta: { requiresAuth: true }
         },
+        {
+          path: '/:catchAll(.*)',
+          name: 'NotFound',
+          component: E404View,
+        },
       ]
     },
     {
@@ -66,11 +71,6 @@ const router = createRouter({
       name: 'register',
       component: RegisterView,
       meta: { noAuth: true }
-    },
-    {
-      path: '/:catchAll(.*)', 
-      name: 'NotFound',
-      component: E404View,
     },
   ]
 })
