@@ -62,11 +62,11 @@ async function handleSubmit() {
         >
           <Compass class="size-5" />
         </span>
-        <span class="text-lg font-bold tracking-tight">Aventuro</span>
+        <span class="font-display text-lg font-semibold tracking-tight">Aventuro</span>
       </RouterLink>
 
       <div class="relative max-w-md">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Travel, simplified</p>
+        <p class="eyebrow">Travel, simplified</p>
         <p class="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight">
           Your next adventure starts with a single search.
         </p>
@@ -97,14 +97,14 @@ async function handleSubmit() {
           >
             <Compass class="size-5" />
           </span>
-          <span class="text-lg font-bold tracking-tight">Aventuro</span>
+          <span class="font-display text-lg font-semibold tracking-tight">Aventuro</span>
         </RouterLink>
 
         <div class="rounded-2xl border border-border/70 bg-card p-6 sm:p-8">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+          <p class="eyebrow">
             {{ isLogin ? 'Welcome back' : 'Get started' }}
           </p>
-          <h1 class="mt-1 text-2xl font-extrabold tracking-tight">{{ title }}</h1>
+          <h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">{{ title }}</h1>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{{ subtitle }}</p>
 
           <ErrorsF :errors="auth.errors" class="mt-5" />

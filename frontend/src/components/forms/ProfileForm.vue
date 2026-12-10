@@ -56,8 +56,8 @@ onMounted(async () => {
 
 <template>
   <section class="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
-    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Account</p>
-    <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">Your profile</h1>
+    <p class="eyebrow">Account</p>
+    <h1 class="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Your profile</h1>
     <p class="mt-2 text-sm text-muted-foreground">
       Manage your personal details and contact information.
     </p>
@@ -65,7 +65,7 @@ onMounted(async () => {
     <div class="mt-8 overflow-hidden rounded-2xl border border-border/70 bg-card">
       <div class="flex flex-col gap-4 border-b border-border/70 p-6 sm:flex-row sm:items-center">
         <span
-          class="flex size-14 items-center justify-center rounded-full bg-primary/15 text-lg font-bold text-primary"
+          class="flex size-14 items-center justify-center rounded-full bg-primary/15 text-lg font-bold text-primary ring-2 ring-primary/25 ring-offset-2 ring-offset-card"
         >
           {{ initials(user?.name) }}
         </span>

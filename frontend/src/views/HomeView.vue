@@ -63,13 +63,7 @@ onMounted(() => {
       class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 lg:px-8 lg:py-10"
     >
       <div class="relative z-10 min-w-0">
-        <p
-          class="mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary"
-        >
-          <span class="h-px w-6 bg-primary/60" />
-          Atlas of journeys
-          <span class="size-1 rounded-full bg-coral" />
-        </p>
+        <p class="eyebrow mb-5">Atlas of journeys</p>
 
         <h1
           class="max-w-xl font-display text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl xl:text-6xl"

@@ -81,8 +81,8 @@ onUnmounted(() => {
     <div class="flex flex-col gap-6">
       <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Explore</p>
-          <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <p class="eyebrow">Explore</p>
+          <h1 class="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Travel packages
           </h1>
           <p class="mt-2 text-sm text-muted-foreground">

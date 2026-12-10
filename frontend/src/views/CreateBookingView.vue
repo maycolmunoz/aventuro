@@ -90,8 +90,8 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
 <template>
   <section class="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
     <div>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Booking</p>
-      <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <p class="eyebrow">Booking</p>
+      <h1 class="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         Complete your trip
       </h1>
       <p class="mt-2 max-w-xl text-sm text-muted-foreground">
@@ -178,7 +178,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
             </div>
             <div class="mt-2 flex items-center justify-between text-sm font-semibold">
               <span>Total</span>
-              <span class="text-lg font-extrabold text-primary">{{ formatPrice(total) }}</span>
+              <span class="font-display text-lg font-semibold text-primary">{{ formatPrice(total) }}</span>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
               {{ pack.country || 'Worldwide' }} · {{ pack.duration }} days
             </p>
 
-            <div class="my-4 h-px bg-border" />
+            <div class="my-4 border-t border-dashed border-border" />
 
             <div class="space-y-2 text-sm">
               <div class="flex items-center justify-between gap-4">
@@ -216,7 +216,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
               </div>
               <div class="flex items-center justify-between gap-4 border-t border-border/70 pt-3">
                 <span class="font-semibold">Total</span>
-                <span class="text-lg font-extrabold text-primary">{{ formatPrice(total) }}</span>
+                <span class="font-display text-lg font-semibold text-primary">{{ formatPrice(total) }}</span>
               </div>
             </div>
           </div>

@@ -49,8 +49,8 @@ watch(() => route.query.page, fetchBookings, { immediate: true })
   <section class="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
     <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Your trips</p>
-        <h1 class="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">My bookings</h1>
+        <p class="eyebrow">Your trips</p>
+        <h1 class="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">My bookings</h1>
         <p class="mt-2 text-sm text-muted-foreground">
           <template v-if="meta.total !== undefined">
             <span class="font-semibold text-foreground">{{ meta.total }}</span>

@@ -60,7 +60,7 @@ watch(
         >
           <Compass class="size-5" />
         </span>
-        <span class="text-lg font-bold tracking-tight">Aventuro</span>
+        <span class="font-display text-lg font-semibold tracking-tight">Aventuro</span>
       </RouterLink>
 
       <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">

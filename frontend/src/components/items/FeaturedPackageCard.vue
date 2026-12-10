@@ -46,7 +46,7 @@ defineProps({
         {{ pack.title }}
       </h3>
       <div class="mt-2 flex items-baseline gap-2">
-        <span class="text-sm font-bold text-primary">
+        <span class="font-display text-sm font-semibold text-primary">
           {{ formatPrice(pack.priced || pack.price) }}
         </span>
         <span v-if="pack.priced" class="text-xs text-paper/60 line-through">

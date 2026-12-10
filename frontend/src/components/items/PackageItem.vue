@@ -65,7 +65,7 @@ defineProps({
           <span v-if="pack.priced" class="text-xs text-muted-foreground line-through">
             {{ formatPrice(pack.price) }}
           </span>
-          <span class="text-lg font-bold tracking-tight">
+          <span class="font-display text-lg font-semibold tracking-tight">
             {{ formatPrice(pack.priced || pack.price) }}
           </span>
         </div>

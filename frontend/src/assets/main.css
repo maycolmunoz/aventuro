@@ -135,6 +135,32 @@
   }
 }
 
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+
+  &::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+
+  &::after {
+    content: '';
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--coral);
+  }
+}
+
 .Vue-Toastification__toast {
   background: var(--card);
   color: var(--foreground);

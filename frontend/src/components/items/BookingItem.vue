@@ -65,7 +65,7 @@ const statusVariant = computed(
     <div class="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-4">
       <span class="text-xs text-muted-foreground">Total</span>
       <div class="flex items-center gap-3">
-        <span class="text-lg font-bold">{{ formatPrice(booking.total) }}</span>
+        <span class="font-display text-lg font-semibold">{{ formatPrice(booking.total) }}</span>
         <span
           class="flex size-8 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors group-hover:border-primary/40 group-hover:text-primary"
         >

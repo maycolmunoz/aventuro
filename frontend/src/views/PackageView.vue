@@ -88,7 +88,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
 
         <div class="mt-6">
           <Badge variant="secondary">{{ pack.category }}</Badge>
-          <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             {{ pack.title }}
           </h1>
           <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -134,7 +134,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
             From
           </p>
           <div class="mt-1 flex flex-wrap items-baseline gap-2">
-            <span class="text-3xl font-extrabold tracking-tight">
+            <span class="font-display text-3xl font-semibold tracking-tight">
               {{ formatPrice(pack.priced || pack.price) }}
             </span>
             <span class="text-sm text-muted-foreground">/ traveler</span>
@@ -147,7 +147,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
             before the offer
           </p>
 
-          <div class="my-5 h-px bg-border" />
+          <div class="my-5 border-t border-dashed border-border" />
 
           <div class="space-y-3 text-sm">
             <div class="flex items-center justify-between gap-4">
