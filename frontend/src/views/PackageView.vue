@@ -70,8 +70,8 @@ watch(
 
                     <div class="flex flex-wrap mb-4 ">
                         <div class="mr-4">
-                            <span class="font-bold text-gray-200 ">Destination: </span>
-                            <span class="text-gray-300 "> {{ pack.destination }}</span>
+                            <span class="font-bold text-gray-200 ">Country: </span>
+                            <span class="text-gray-300 "> {{ pack.country }}</span>
                         </div>
                         <div class="mr-4">
                             <span class="font-bold text-gray-200 ">Duration: </span>

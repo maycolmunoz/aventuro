@@ -25,8 +25,19 @@ it('renders the admin dashboard and resource pages', function () {
         ->get('/admin/resource/package-resource/form-page')
         ->assertOk()
         ->assertSee('name="country_code"', false)
+        ->assertDontSee('name="destination"', false)
         ->assertSee('data-reactive-column="title"', false)
         ->assertSee('data-reactive-column="slug"', false);
+});
+
+it('shows the country name in the package index', function () {
+    $admin = createSuperAdmin();
+    createPackage(createCategory(), ['country_code' => 'MX']);
+
+    $this->actingAs($admin, 'moonshine')
+        ->get('/admin/resource/package-resource/index-page')
+        ->assertOk()
+        ->assertSee('México');
 });
 
 it('stores the country of a package from the admin form', function () {
@@ -41,7 +52,6 @@ it('stores the country of a package from the admin form', function () {
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
             'country_code' => 'MX',
             'duration' => $package->duration,
             'price' => $package->price,
@@ -66,7 +76,7 @@ it('generates a unique slug from the package title', function () {
             'title' => 'Playa Paraíso',
             'slug' => '',
             'description' => 'Un paquete de prueba',
-            'destination' => 'Cancún',
+            'country_code' => 'MX',
             'duration' => 7,
             'price' => 1000,
             'image' => UploadedFile::fake()->image('package.jpg'),
@@ -79,7 +89,7 @@ it('generates a unique slug from the package title', function () {
 
 it('rejects an unknown country code', function () {
     $admin = createSuperAdmin();
-    $package = createPackage(createCategory(), ['country_code' => null]);
+    $package = createPackage(createCategory(), ['country_code' => 'MX']);
 
     $this->actingAs($admin, 'moonshine')
         ->put("/admin/resource/package-resource/crud/{$package->id}", [
@@ -87,14 +97,13 @@ it('rejects an unknown country code', function () {
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
             'country_code' => 'XX',
             'duration' => $package->duration,
             'price' => $package->price,
         ])
         ->assertSessionHasErrors('country_code', null, 'package-resource');
 
-    expect($package->fresh()->country_code)->toBeNull();
+    expect($package->fresh()->country_code)->toBe('MX');
 });
 
 it('renders every resource index page', function () {
@@ -128,7 +137,7 @@ it('rejects a package form without required fields', function () {
             'category_id',
             'title',
             'description',
-            'destination',
+            'country_code',
             'duration',
             'price',
             'image',
@@ -216,7 +225,7 @@ it('rejects a fractional package price on update', function () {
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
+            'country_code' => $package->country_code,
             'duration' => $package->duration,
             'price' => '1999.99',
         ])
@@ -233,7 +242,7 @@ it('rejects a non numeric package price on update', function () {
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
+            'country_code' => $package->country_code,
             'duration' => $package->duration,
             'price' => 'not-a-price',
         ])
@@ -251,7 +260,7 @@ it('keeps the current image when updating a package without a new upload', funct
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
+            'country_code' => $package->country_code,
             'duration' => $package->duration,
             'price' => $package->price,
         ])
@@ -272,7 +281,7 @@ it('rejects svg package images', function () {
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
+            'country_code' => $package->country_code,
             'duration' => $package->duration,
             'price' => $package->price,
             'image' => UploadedFile::fake()->create('image.svg', 10, 'image/svg+xml'),
@@ -291,7 +300,7 @@ it('rejects package images larger than two megabytes', function () {
             'title' => $package->title,
             'slug' => $package->slug,
             'description' => $package->description,
-            'destination' => $package->destination,
+            'country_code' => $package->country_code,
             'duration' => $package->duration,
             'price' => $package->price,
             'image' => UploadedFile::fake()->image('large.jpg')->size(3000),

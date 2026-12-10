@@ -19,7 +19,6 @@ class Package extends Model
         'slug',
         'image',
         'price',
-        'destination',
         'country_code',
         'duration',
     ];

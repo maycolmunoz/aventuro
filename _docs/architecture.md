@@ -28,6 +28,9 @@ documentation with Scramble.
 - Money is an integer end to end: validation, Eloquent casts, factories and
   API output use whole currency units. Package offers apply through the end
   of their last day.
+- A package is located by `country_code`; the specific place belongs in the
+  title or description. API responses expose the country name, code and map
+  coordinates.
 - Users are soft deleted so bookings and history survive account deletion.
 - API errors are always JSON, regardless of the `Accept` header.
 - API requests are throttled per user or client IP. Set `TRUSTED_PROXIES`

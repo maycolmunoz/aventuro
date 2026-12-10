@@ -65,7 +65,7 @@ class PackageResource extends ModelResource
             ID::make()->sortable(),
             BelongsTo::make('Category', resource: CategoryResource::class)->badge('primary'),
             Text::make('Title'),
-            Text::make('Destination'),
+            Text::make('Country', 'country_code', formatted: fn ($item) => config("countries.{$item->country_code}.name") ?? $item->country_code),
             Text::make('Duration', formatted: fn ($item) => $item->duration.' days'),
             Text::make('Price'),
             Text::make('Items', 'items_count'),
@@ -83,7 +83,6 @@ class PackageResource extends ModelResource
                     BelongsTo::make('Category', 'category', resource: CategoryResource::class),
                     Text::make('Title')->reactive(lazy: true),
                     Slug::make('Slug')->from('title')->live(lazy: true)->unique(),
-                    Text::make('Destination'),
                 ])->columnSpan(6),
 
                 Column::make([
@@ -100,8 +99,7 @@ class PackageResource extends ModelResource
                     ]),
                     Select::make('Country', 'country_code')
                         ->options($this->countryOptions())
-                        ->searchable()
-                        ->nullable(),
+                        ->searchable(),
                 ])->columnSpan(6),
             ]),
             Textarea::make('Description'),
@@ -116,7 +114,6 @@ class PackageResource extends ModelResource
             ID::make(),
             BelongsTo::make('Category', resource: CategoryResource::class)->badge('primary'),
             Text::make('Title'),
-            Text::make('Destination'),
             Select::make('Country', 'country_code')->options($this->countryOptions()),
             Text::make('Duration', formatted: fn ($item) => $item->duration.' days'),
             Text::make('Price'),
@@ -149,7 +146,7 @@ class PackageResource extends ModelResource
 
     public function search(): array
     {
-        return ['id', 'title', 'destination'];
+        return ['id', 'title'];
     }
 
     /**
@@ -173,8 +170,7 @@ class PackageResource extends ModelResource
             'title' => 'required|string|max:50',
             'slug' => 'nullable|string|max:255',
             'description' => 'required|string|max:1000',
-            'destination' => 'required|string|max:255',
-            'country_code' => ['nullable', 'string', Rule::in(array_keys(config('countries')))],
+            'country_code' => ['required', 'string', Rule::in(array_keys(config('countries')))],
             'duration' => 'required|integer|min:1|max:255',
             'price' => 'required|integer|min:0|max:99999999',
             'image' => [$item?->exists ? 'nullable' : 'required', 'image', 'max:2048'],

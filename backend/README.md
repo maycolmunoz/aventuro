@@ -49,6 +49,9 @@ dev server.
 - Errors are JSON even when the client does not send `Accept: application/json`.
 - Package prices are integer amounts in whole currency units; fractional
   prices are rejected by validation.
+- Packages are located by country (`country_code`, required); the specific
+  place belongs in the title or description. Search covers title,
+  description and country name.
 - Package offers discount the price through the end of their `end_date`
   (inclusive).
 - Users are soft deleted: their bookings survive, they cannot authenticate,

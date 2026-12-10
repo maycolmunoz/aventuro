@@ -8,6 +8,7 @@ use App\Models\Package;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Str;
 
 class PackageController
 {
@@ -24,9 +25,18 @@ class PackageController
 
         $packages = Package::with(['offer', 'category'])
             ->where((new PackageFilter)->transform($request))
-            ->when($search !== '', fn ($query) => $query->whereAny(
-                ['title', 'destination'], 'LIKE', "%{$search}%"
-            ))
+            ->when($search !== '', function ($query) use ($search) {
+                $needle = Str::lower(Str::ascii($search));
+
+                $countryCodes = collect(config('countries'))
+                    ->filter(fn (array $country): bool => str_contains(Str::lower(Str::ascii($country['name'])), $needle))
+                    ->keys();
+
+                $query->where(fn ($query) => $query
+                    ->whereAny(['title', 'description'], 'LIKE', "%{$search}%")
+                    ->when($countryCodes->isNotEmpty(), fn ($query) => $query->orWhereIn('country_code', $countryCodes))
+                );
+            })
             ->paginate(9)
             ->appends($request->query());
 

@@ -39,7 +39,6 @@ class PackageFactory extends Factory
             'slug' => fake()->unique()->slug(),
             'image' => $images[random_int(0, 8)],
             'price' => fake()->numberBetween(2000, 20000),
-            'destination' => config("countries.{$countryCode}.name").' '.fake()->city(),
             'country_code' => $countryCode,
             'duration' => fake()->numberBetween(1, 30),
         ];

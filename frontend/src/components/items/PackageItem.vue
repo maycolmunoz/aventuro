@@ -20,7 +20,7 @@ defineProps(['pack'])
         <div class="flex items-baseline">
 
           <div class="text-xs font-semibold tracking-wide text-gray-600 uppercase ">
-            {{ pack.destination }}<br />
+            {{ pack.country }}<br />
             {{ pack.duration }} days
           </div>
         </div>
