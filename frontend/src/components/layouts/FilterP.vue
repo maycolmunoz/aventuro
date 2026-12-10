@@ -124,6 +124,18 @@ onUnmounted(() => {
         </button>
 
         <button
+          v-if="filters.queries.countryCode"
+          type="button"
+          class="flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary"
+          :aria-label="`Remove ${activeCountry?.name || filters.queries.countryCode} filter`"
+          @click="filters.clearCountry()"
+        >
+          <MapPin class="size-3" />
+          {{ activeCountry?.name || filters.queries.countryCode }}
+          <X class="size-3" />
+        </button>
+
+        <button
           v-for="category in categoryOptions"
           :key="category.id"
           type="button"
@@ -137,18 +149,6 @@ onUnmounted(() => {
           @click="selectCategory(category.id)"
         >
           {{ category.name }}
-        </button>
-
-        <button
-          v-if="filters.queries.countryCode"
-          type="button"
-          class="flex shrink-0 items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary"
-          :aria-label="`Remove ${activeCountry?.name || filters.queries.countryCode} filter`"
-          @click="filters.clearCountry()"
-        >
-          <MapPin class="size-3" />
-          {{ activeCountry?.name || filters.queries.countryCode }}
-          <X class="size-3" />
         </button>
 
         <button

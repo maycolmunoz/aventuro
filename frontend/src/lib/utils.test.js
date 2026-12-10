@@ -1,12 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { formatPrice } from './format.js'
+import { formatPrice, unitPrice } from './format.js'
 import { clampPage, cn, initials, uniqueByName } from './utils.js'
 
 test('formatPrice formats whole-dollar amounts', () => {
   assert.equal(formatPrice(12831), '$12,831')
   assert.equal(formatPrice(0), '$0')
+})
+
+test('unitPrice keeps a real zero price from a full discount', () => {
+  assert.equal(unitPrice({ price: 2000, priced: 0 }), 0)
+  assert.equal(unitPrice({ price: 2000, priced: null }), 2000)
+  assert.equal(unitPrice(null), 0)
 })
 
 test('initials takes the first letter of the first two words', () => {

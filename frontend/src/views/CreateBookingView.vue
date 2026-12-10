@@ -4,7 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { LoaderCircle, ShieldCheck } from '@lucide/vue'
 import client from '@/utils/client'
 import { useToast } from 'vue-toastification'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, unitPrice } from '@/lib/format'
 import ErrorsF from '@/components/common/ErrorsF.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -35,7 +35,7 @@ const travelers = computed(() => {
   return Math.min(20, Math.max(1, Math.round(quantity)))
 })
 
-const total = computed(() => (pack.value?.priced || pack.value?.price || 0) * travelers.value)
+const total = computed(() => unitPrice(pack.value) * travelers.value)
 
 async function fetchPackage() {
   loading.value = true
@@ -208,7 +208,7 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
             <div class="space-y-2 text-sm">
               <div class="flex items-center justify-between gap-4">
                 <span class="text-muted-foreground">Price / traveler</span>
-                <span class="font-medium">{{ formatPrice(pack.priced || pack.price) }}</span>
+                <span class="font-medium">{{ formatPrice(unitPrice(pack)) }}</span>
               </div>
               <div class="flex items-center justify-between gap-4">
                 <span class="text-muted-foreground">Travelers</span>

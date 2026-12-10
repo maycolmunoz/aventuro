@@ -24,7 +24,16 @@ const pins = computed(() =>
       const point = world.project([country.longitude, country.latitude])
       return point ? { ...country, x: point[0], y: point[1] } : null
     })
-    .filter((country) => country && Number.isFinite(country.x) && Number.isFinite(country.y)),
+    .filter(
+      (country) =>
+        country &&
+        Number.isFinite(country.x) &&
+        Number.isFinite(country.y) &&
+        country.x >= 0 &&
+        country.x <= MAP_WIDTH &&
+        country.y >= 0 &&
+        country.y <= MAP_HEIGHT,
+    ),
 )
 const fallback = computed(() => props.countries.find((country) => country.featured) ?? null)
 const active = ref(null)

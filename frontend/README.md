@@ -1,6 +1,6 @@
 # Aventuro Frontend
 
-Vue 3 SPA with Vite, Pinia, Tailwind CSS 4, shadcn-vue and Reka UI. Dark-only interface with Manrope.
+Vue 3 SPA with Vite, Pinia, Tailwind CSS 4, shadcn-vue and Reka UI. Dark-only “atlas editorial” interface with Fraunces display type and Manrope UI type. The landing renders a lazy-loaded SVG world map built from `world-atlas` + `d3-geo`.
 
 ## Requirements
 
@@ -35,7 +35,8 @@ CORS rejects requests from the dev server.
 - `src/views/` — pages
 - `src/components/` — layouts, forms, items, common UI
 - `src/components/ui/` — shadcn-vue primitives (JavaScript)
-- `src/lib/` — formatting and UI helpers
+- `src/lib/` — formatting, UI helpers and world map geometry
+- `src/components/map/` — interactive destination atlas
 - `src/stores/` — Pinia stores
 - `src/router/` — routes and auth guard
 - `src/utils/client.js` — Axios client and JWT header

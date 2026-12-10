@@ -1,9 +1,10 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { Search } from '@lucide/vue'
 import client from '@/utils/client'
 import { useFilterStore } from '@/stores/filter'
+import { clampPage } from '@/lib/utils'
 import FilterP from '@/components/layouts/FilterP.vue'
 import PackageItem from '@/components/items/PackageItem.vue'
 import PaginationC from '@/components/common/PaginationC.vue'
@@ -11,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
 const route = useRoute()
+const router = useRouter()
 const filters = useFilterStore()
 
 const packages = ref([])
@@ -39,6 +41,16 @@ async function fetchPackages() {
 
     packages.value = response.data.list ?? []
     meta.value = response.data.meta ?? {}
+
+    const currentPage = Number(meta.value.current_page)
+    const lastPage = clampPage(currentPage, meta.value.last_page)
+
+    if (currentPage > lastPage) {
+      const query = { ...route.query }
+      if (lastPage <= 1) delete query.page
+      else query.page = String(lastPage)
+      router.replace({ name: 'packages', query })
+    }
   } catch {
     if (currentRequest !== requestId) return
 

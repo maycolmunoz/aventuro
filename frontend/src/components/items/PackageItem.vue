@@ -2,7 +2,7 @@
 import { RouterLink } from 'vue-router'
 import { ArrowRight, Clock, MapPin } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, unitPrice } from '@/lib/format'
 
 defineProps({
   pack: {
@@ -33,7 +33,7 @@ defineProps({
         {{ pack.category }}
       </Badge>
       <Badge
-        v-if="pack.priced && pack.offer?.discount"
+        v-if="pack.priced != null && pack.offer?.discount"
         variant="warning"
         class="absolute right-3 top-3"
       >
@@ -62,11 +62,11 @@ defineProps({
 
       <div class="mt-auto flex items-end justify-between gap-3 pt-1">
         <div class="flex flex-col leading-none">
-          <span v-if="pack.priced" class="text-xs text-muted-foreground line-through">
+          <span v-if="pack.priced != null" class="text-xs text-muted-foreground line-through">
             {{ formatPrice(pack.price) }}
           </span>
           <span class="font-display text-lg font-semibold tracking-tight">
-            {{ formatPrice(pack.priced || pack.price) }}
+            {{ formatPrice(unitPrice(pack)) }}
           </span>
         </div>
         <span

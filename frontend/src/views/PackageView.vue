@@ -5,7 +5,7 @@ import { storeToRefs } from 'pinia'
 import { ArrowLeft, CalendarDays, Check, Clock, MapPin, ShieldCheck } from '@lucide/vue'
 import client from '@/utils/client'
 import { useAuthStore } from '@/stores/auth'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, unitPrice } from '@/lib/format'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -135,14 +135,14 @@ watch(() => route.params.slug, fetchPackage, { immediate: true })
           </p>
           <div class="mt-1 flex flex-wrap items-baseline gap-2">
             <span class="font-display text-3xl font-semibold tracking-tight">
-              {{ formatPrice(pack.priced || pack.price) }}
+              {{ formatPrice(unitPrice(pack)) }}
             </span>
             <span class="text-sm text-muted-foreground">/ traveler</span>
-            <Badge v-if="pack.priced && pack.offer?.discount" variant="warning">
+            <Badge v-if="pack.priced != null && pack.offer?.discount" variant="warning">
               -{{ pack.offer.discount }}%
             </Badge>
           </div>
-          <p v-if="pack.priced" class="mt-1 text-sm text-muted-foreground">
+          <p v-if="pack.priced != null" class="mt-1 text-sm text-muted-foreground">
             <span class="line-through">{{ formatPrice(pack.price) }}</span>
             before the offer
           </p>

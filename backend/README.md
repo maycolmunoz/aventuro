@@ -52,6 +52,9 @@ dev server.
 - Packages are located by country (`country_code`, required); the specific
   place belongs in the title or description. Search covers title,
   description and country name.
+- `GET /api/v1/countries` is public and returns only countries with packages,
+  each with its count, lowest active price and a featured package for the
+  landing atlas.
 - Package offers discount the price through the end of their `end_date`
   (inclusive).
 - Users are soft deleted: their bookings survive, they cannot authenticate,

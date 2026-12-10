@@ -3,7 +3,6 @@ import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink, useRouter } from 'vue-router'
 import { ArrowRight, Clock, Compass, MapPin, Search, ShieldCheck } from '@lucide/vue'
-import client from '@/utils/client'
 import { useFilterStore } from '@/stores/filter'
 import { uniqueByName } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -14,9 +13,8 @@ const WorldMap = defineAsyncComponent(() => import('@/components/map/WorldMap.vu
 
 const router = useRouter()
 const filters = useFilterStore()
-const { categories } = storeToRefs(filters)
+const { categories, countries } = storeToRefs(filters)
 
-const countries = ref([])
 const loading = ref(true)
 const error = ref(false)
 const query = ref('')
@@ -28,11 +26,9 @@ async function fetchCountries() {
   error.value = false
 
   try {
-    const response = await client.get('/api/v1/countries')
-    countries.value = response.data ?? []
+    await filters.getCountries()
   } catch {
     error.value = true
-    countries.value = []
   } finally {
     loading.value = false
   }

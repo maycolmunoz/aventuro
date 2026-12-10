@@ -5,9 +5,17 @@ import { useToast } from 'vue-toastification'
 
 const url = '/api/v1'
 
+function readStoredUser() {
+  try {
+    return JSON.parse(localStorage.getItem('user'))
+  } catch {
+    return null
+  }
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
-    authUser: JSON.parse(localStorage.getItem('user') || null),
+    authUser: readStoredUser(),
     authErrors: [],
     toast: useToast(),
     authToken: localStorage.getItem('token') || null,
@@ -22,6 +30,7 @@ export const useAuthStore = defineStore('auth', {
     async getUser() {
       const data = await client.get(`${url}/users`)
       this.authUser = data.data
+      localStorage.setItem('user', JSON.stringify(this.authUser))
     },
 
     async updateUser(data = this.authUser) {
@@ -30,14 +39,14 @@ export const useAuthStore = defineStore('auth', {
         await client.put(`${url}/users`, data)
         this.authUser = data
         localStorage.setItem('user', JSON.stringify(data))
-        this.toast.success('User updated')
+        this.toast.success('Profile updated')
         
       }catch(error){
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
-          this.toast.error('User no Update')
+          this.toast.error('Please check the highlighted fields.')
         } else {
-          this.toast.error('User not updated. Please try again.')
+          this.toast.error('Profile not updated. Please try again.')
         }
       }
         
@@ -64,7 +73,9 @@ export const useAuthStore = defineStore('auth', {
           this.authErrors = error.response.data.errors
         } else {
           this.authErrors = [
-            error.response?.data?.error || 'Unable to sign in. Please try again.',
+            error.response?.data?.error ||
+              error.response?.data?.message ||
+              'Unable to sign in. Please try again.',
           ]
         }
       }
@@ -92,7 +103,9 @@ export const useAuthStore = defineStore('auth', {
         if (error.response?.status === 422) {
           this.authErrors = error.response.data.errors
         } else {
-          this.authErrors = ['Unable to create your account. Please try again.']
+          this.authErrors = [
+            error.response?.data?.message || 'Unable to create your account. Please try again.',
+          ]
         }
       }
     },

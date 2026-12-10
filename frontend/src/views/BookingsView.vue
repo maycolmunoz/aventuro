@@ -1,14 +1,16 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { Compass } from '@lucide/vue'
 import client from '@/utils/client'
+import { clampPage } from '@/lib/utils'
 import BookingItem from '@/components/items/BookingItem.vue'
 import PaginationC from '@/components/common/PaginationC.vue'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
 const route = useRoute()
+const router = useRouter()
 
 const bookings = ref([])
 const meta = ref({})
@@ -31,6 +33,16 @@ async function fetchBookings() {
 
     bookings.value = response.data.list ?? []
     meta.value = response.data.meta ?? {}
+
+    const currentPage = Number(meta.value.current_page)
+    const lastPage = clampPage(currentPage, meta.value.last_page)
+
+    if (currentPage > lastPage) {
+      const query = { ...route.query }
+      if (lastPage <= 1) delete query.page
+      else query.page = String(lastPage)
+      router.replace({ name: 'bookings', query })
+    }
   } catch {
     if (currentRequest !== requestId) return
 

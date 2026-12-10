@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Http\Resources\Api\V1\PackageResource;
 use App\Models\Package;
 use Illuminate\Http\JsonResponse;
 
@@ -13,7 +12,9 @@ class CountryController
      */
     public function index(): JsonResponse
     {
-        $countries = Package::with(['offer', 'category'])
+        $countries = Package::query()
+            ->select(['id', 'country_code', 'title', 'slug', 'image', 'price', 'duration'])
+            ->with('offer:id,package_id,discount,start_date,end_date')
             ->get()
             ->groupBy('country_code')
             ->map(function ($packages, string $code): ?array {
@@ -34,7 +35,14 @@ class CountryController
                     'longitude' => $country['longitude'],
                     'packages' => $packages->count(),
                     'from' => $featured->priced() ?? $featured->price,
-                    'featured' => new PackageResource($featured),
+                    'featured' => [
+                        'title' => $featured->title,
+                        'slug' => $featured->slug,
+                        'image' => asset('/storage/packages/'.$featured->image),
+                        'price' => $featured->price,
+                        'priced' => $featured->priced(),
+                        'duration' => $featured->duration,
+                    ],
                 ];
             })
             ->filter()
