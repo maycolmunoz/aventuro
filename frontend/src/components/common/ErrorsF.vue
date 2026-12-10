@@ -1,14 +1,30 @@
 <script setup>
-import AlertD from '../common/AlertD.vue';
+import { computed } from 'vue'
+import AlertD from '../common/AlertD.vue'
 
-defineProps(['errors'])
+const props = defineProps({
+  errors: {
+    type: [Array, Object],
+    default: () => [],
+  },
+})
+
+const messages = computed(() => {
+  if (!props.errors) return []
+
+  const values = Array.isArray(props.errors) ? props.errors : Object.values(props.errors)
+
+  return values
+    .flatMap((value) => (Array.isArray(value) ? value : [value]))
+    .filter(Boolean)
+    .map(String)
+})
 </script>
 
-<template v-if="errors.length > 0">
-    <div v-for="error, index in errors" v-bind:key="index">
-        <template v-for="(messages, index) in error" v-bind:key="index">
-            <AlertD >{{ messages }}</AlertD>
-        </template>   
-    </div>
-          
+<template>
+  <div v-if="messages.length > 0" class="mb-4 space-y-2">
+    <AlertD v-for="(message, index) in messages" :key="index">
+      {{ message }}
+    </AlertD>
+  </div>
 </template>
