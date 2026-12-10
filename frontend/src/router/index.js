@@ -22,8 +22,7 @@ const router = createRouter({
         {
           path: "",
           name: "home",
-          component: HomeView,
-          meta: { noAuth: true }
+          component: HomeView
         },
         {
           path: "/packages",

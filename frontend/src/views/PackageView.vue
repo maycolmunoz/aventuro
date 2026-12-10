@@ -1,106 +1,186 @@
 <script setup>
-import LoadingC from '@/components/common/LoadingC.vue';
-import router from '@/router';
-import { useAuthStore } from '@/stores/auth';
-import client from '@/utils/client';
-import { storeToRefs } from 'pinia';
-import { ref, watch } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
-
-const { token } = storeToRefs(useAuthStore())
+import { ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { storeToRefs } from 'pinia'
+import { ArrowLeft, CalendarDays, Check, Clock, MapPin, ShieldCheck } from '@lucide/vue'
+import client from '@/utils/client'
+import { useAuthStore } from '@/stores/auth'
+import { formatPrice } from '@/lib/format'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 
 const route = useRoute()
+const router = useRouter()
+const { token } = storeToRefs(useAuthStore())
 
-const pack = ref();
+const pack = ref(null)
+const loading = ref(true)
+const error = ref(false)
 
-watch(
-    () => route.params.slug,
-    async (newSlug) => {
-        try {
-            let res = await client.get(`/api/v1/packages/${newSlug}`);
-            pack.value = res.data.package
-        } catch (error) {
-            if (error.response.status === 404) router.push('/404')
-        }
-    }, { immediate: true })
+async function fetchPackage() {
+  loading.value = true
+  error.value = false
 
+  try {
+    const response = await client.get(`/api/v1/packages/${route.params.slug}`)
+    pack.value = response.data.package
+  } catch (requestError) {
+    if (requestError.response?.status === 404) {
+      router.push({ name: 'NotFound' })
+      return
+    }
 
+    error.value = true
+    pack.value = null
+  } finally {
+    loading.value = false
+  }
+}
+
+watch(() => route.params.slug, fetchPackage, { immediate: true })
 </script>
 
 <template>
-    <div class="py-2 ">
-        <div class="max-w-6xl px-4 mx-auto sm:px-6 lg:px-8">
-            <div class="flex flex-col -mx-4 md:flex-row" v-if="pack">
-                <div class="px-4 md:flex-1">
-                    <div class="h-[460px] rounded-lg  ">
-                        <img class="object-cover w-full h-full rounded-lg" :src="pack.image" alt="Product Image">
-                    </div>
-                </div>
-                <div class="px-4 py-1 md:flex-1">
-                    <span class="badge badge-primary rounded-lg">
-                        {{ pack.category }}
-                    </span>
-                    <span
-                        class="inline-block px-4 py-1 mx-1 text-xs font-semibold tracking-wide text-red-800 uppercase bg-red-200 rounded-full"
-                        v-if="pack.priced">
-                        With Discount: {{ pack.offer.discount }}%
-                    </span>
-                    <h1 class="mb-2 text-2xl font-bold text-gray-100 ">
-                        {{ pack.title }}
-                    </h1>
-                    <p class="mt-2 text-gray-2 text-md">
-                        {{ pack.description }}
-                    </p>
-                    <div>
-                        <ul class="my-3 space-y-3 font-medium" v-for="item, index in pack.items" v-bind:key="index">
-                            <li class="flex items-start lg:col-span-1">
-                                <div class="flex-shrink-0">
-                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd"
-                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                            clip-rule="evenodd"></path>
-                                    </svg>
-                                </div>
-                                <p class="ml-3 leading-5 text-gray-100">
-                                    {{ item.name }}
-                                </p>
-                            </li>
-                        </ul>
-                    </div>
+  <section class="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+    <RouterLink
+      :to="{ name: 'packages' }"
+      class="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <ArrowLeft class="size-4" />
+      Back to packages
+    </RouterLink>
 
-                    <div class="flex flex-wrap mb-4 ">
-                        <div class="mr-4">
-                            <span class="font-bold text-gray-200 ">Country: </span>
-                            <span class="text-gray-300 "> {{ pack.country }}</span>
-                        </div>
-                        <div class="mr-4">
-                            <span class="font-bold text-gray-200 ">Duration: </span>
-                            <span class="text-gray-300 "> {{ pack.duration }}</span>
-                        </div>
-                        <div class="mr-4">
-                            <span class="font-bold text-gray-200 ">Price: </span>
-                            <span class="text-gray-300 "> $ {{ pack.price }}</span>
-                            <span class="text-red-600 " v-if="pack.priced">🎁 $ {{ parseInt(pack.priced) }}</span>
-                        </div>
-                    </div>
-
-                    <div class="w-1/2 px-2 mx-auto ">
-                        <RouterLink :to="{ name: 'bookings.create', params: { slug: pack.slug } }" v-if="token"
-                            class="btn btn-primary btn-block">
-                            Reserve
-                        </RouterLink>
-                        <RouterLink :to="{ name: 'login' }" v-else
-                            class="btn btn-primary btn-block">
-                            Reserve
-                        </RouterLink>
-                    </div>
-
-                </div>
-            </div>
-            <div v-else class="flex justify-center">
-                <LoadingC />
-            </div>
-
-        </div>
+    <div v-if="loading" class="mt-6 grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+      <div class="space-y-5">
+        <Skeleton class="aspect-[16/10] w-full rounded-2xl bg-primary/10" />
+        <Skeleton class="h-4 w-24 bg-primary/10" />
+        <Skeleton class="h-9 w-3/4 bg-primary/10" />
+        <Skeleton class="h-4 w-full bg-primary/10" />
+        <Skeleton class="h-4 w-2/3 bg-primary/10" />
+      </div>
+      <Skeleton class="h-80 w-full rounded-2xl bg-primary/10" />
     </div>
+
+    <div
+      v-else-if="error"
+      class="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-border/70 bg-card px-6 py-16 text-center"
+    >
+      <p class="text-sm font-semibold">We couldn't load this package.</p>
+      <p class="max-w-sm text-sm text-muted-foreground">
+        Check your connection and try again, or head back to the catalogue.
+      </p>
+      <Button variant="outline" size="sm" @click="fetchPackage">Try again</Button>
+    </div>
+
+    <div
+      v-else-if="pack"
+      class="mt-6 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start"
+    >
+      <div>
+        <div class="overflow-hidden rounded-2xl border border-border/70 bg-card">
+          <img
+            :src="pack.image"
+            :alt="pack.title"
+            class="aspect-[16/10] w-full object-cover"
+          />
+        </div>
+
+        <div class="mt-6">
+          <Badge variant="secondary">{{ pack.category }}</Badge>
+          <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            {{ pack.title }}
+          </h1>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            {{ pack.description }}
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <span class="flex items-center gap-1.5">
+              <MapPin class="size-4 text-primary" />
+              {{ pack.country || 'Worldwide' }}
+            </span>
+            <span class="flex items-center gap-1.5">
+              <Clock class="size-4 text-primary" />
+              {{ pack.duration }} days
+            </span>
+            <span class="flex items-center gap-1.5">
+              <CalendarDays class="size-4 text-primary" />
+              Flexible dates
+            </span>
+          </div>
+
+          <div v-if="pack.items?.length" class="mt-8">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              What's included
+            </h2>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              <li
+                v-for="item in pack.items"
+                :key="item.id"
+                class="flex items-start gap-2 text-sm"
+              >
+                <Check class="mt-0.5 size-4 shrink-0 text-primary" />
+                <span>{{ item.name }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-24">
+        <div class="rounded-2xl border border-border/70 bg-card p-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            From
+          </p>
+          <div class="mt-1 flex flex-wrap items-baseline gap-2">
+            <span class="text-3xl font-extrabold tracking-tight">
+              {{ formatPrice(pack.priced || pack.price) }}
+            </span>
+            <span class="text-sm text-muted-foreground">/ traveler</span>
+            <Badge v-if="pack.priced && pack.offer?.discount" variant="warning">
+              -{{ pack.offer.discount }}%
+            </Badge>
+          </div>
+          <p v-if="pack.priced" class="mt-1 text-sm text-muted-foreground">
+            <span class="line-through">{{ formatPrice(pack.price) }}</span>
+            before the offer
+          </p>
+
+          <div class="my-5 h-px bg-border" />
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-muted-foreground">Destination</span>
+              <span class="text-right font-medium">{{ pack.country || 'Worldwide' }}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-muted-foreground">Duration</span>
+              <span class="font-medium">{{ pack.duration }} days</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-muted-foreground">Category</span>
+              <span class="text-right font-medium">{{ pack.category }}</span>
+            </div>
+          </div>
+
+          <Button v-if="token" as-child size="lg" class="mt-6 w-full">
+            <RouterLink
+              :to="{ name: 'bookings.create', params: { slug: pack.slug } }"
+            >
+              Reserve now
+            </RouterLink>
+          </Button>
+          <Button v-else as-child size="lg" class="mt-6 w-full">
+            <RouterLink :to="{ name: 'login' }">Sign in to reserve</RouterLink>
+          </Button>
+
+          <p class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+            <ShieldCheck class="size-3.5 text-primary" />
+            Secure booking · No hidden fees
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
 </template>

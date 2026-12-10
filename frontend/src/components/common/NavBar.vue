@@ -52,8 +52,8 @@ watch(
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-    <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+  <header class="sticky top-0 z-40 h-16 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
       <RouterLink to="/" class="flex shrink-0 items-center gap-2.5" aria-label="Aventuro home">
         <span
           class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_0_24px_-8px_var(--primary)]"
