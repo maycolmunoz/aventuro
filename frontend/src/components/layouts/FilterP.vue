@@ -105,7 +105,7 @@ onUnmounted(() => {
           :class="
             !filters.queries.categoryId
               ? 'border-primary/40 bg-primary/15 text-primary'
-              : 'border-border/70 bg-white/[0.03] text-muted-foreground hover:border-primary/30 hover:text-foreground'
+              : 'border-border/70 bg-secondary/60 text-muted-foreground hover:border-primary/30 hover:text-foreground'
           "
           :aria-pressed="!filters.queries.categoryId"
           @click="selectCategory('')"
@@ -121,7 +121,7 @@ onUnmounted(() => {
           :class="
             isActive(category)
               ? 'border-primary/40 bg-primary/15 text-primary'
-              : 'border-border/70 bg-white/[0.03] text-muted-foreground hover:border-primary/30 hover:text-foreground'
+              : 'border-border/70 bg-secondary/60 text-muted-foreground hover:border-primary/30 hover:text-foreground'
           "
           :aria-pressed="isActive(category)"
           @click="selectCategory(category.id)"

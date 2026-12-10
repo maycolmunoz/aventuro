@@ -68,8 +68,8 @@ watch(
           v-for="link in links"
           :key="link.label"
           :to="link.to"
-          class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-          :class="{ 'bg-white/5 text-foreground': link.active }"
+          class="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          :class="{ 'bg-accent text-foreground': link.active }"
           :aria-current="link.active ? 'page' : undefined"
         >
           {{ link.label }}
@@ -113,8 +113,8 @@ watch(
             <nav class="flex flex-col gap-1 px-3 py-4" aria-label="Mobile">
               <RouterLink
                 to="/"
-                class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
-                :class="{ 'bg-white/5 text-foreground': route.path === '/' }"
+                class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+                :class="{ 'bg-accent text-foreground': route.path === '/' }"
                 :aria-current="route.path === '/' ? 'page' : undefined"
                 @click="closeMobile"
               >
@@ -124,8 +124,8 @@ watch(
                 v-for="link in links"
                 :key="link.label"
                 :to="link.to"
-                class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
-                :class="{ 'bg-white/5 text-foreground': link.active }"
+                class="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+                :class="{ 'bg-accent text-foreground': link.active }"
                 :aria-current="link.active ? 'page' : undefined"
                 @click="closeMobile"
               >

@@ -4,30 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #060b14;
-  --foreground: #e8eef8;
-  --card: #0c1524;
-  --card-foreground: #e8eef8;
-  --popover: #0f1a2b;
-  --popover-foreground: #e8eef8;
-  --primary: #2dd4bf;
-  --primary-foreground: #04211e;
-  --secondary: #16233a;
-  --secondary-foreground: #e8eef8;
-  --muted: #0f1a2b;
-  --muted-foreground: #93a4bd;
-  --accent: #16283f;
-  --accent-foreground: #e8eef8;
-  --destructive: #f87171;
-  --destructive-foreground: #2a0a0a;
-  --border: #1b2940;
-  --input: #1e2d47;
-  --ring: #2dd4bf;
+  --background: #0a120f;
+  --foreground: #f4eddf;
+  --card: #101b16;
+  --card-foreground: #f4eddf;
+  --popover: #14211b;
+  --popover-foreground: #f4eddf;
+  --primary: #d8a25a;
+  --primary-foreground: #1b1205;
+  --secondary: #1a2a22;
+  --secondary-foreground: #f4eddf;
+  --muted: #14211b;
+  --muted-foreground: #a9b5aa;
+  --accent: #1d3028;
+  --accent-foreground: #f4eddf;
+  --destructive: #e06a4e;
+  --destructive-foreground: #2a0b04;
+  --border: #26362d;
+  --input: #2b3d33;
+  --ring: #d8a25a;
   --radius: 0.75rem;
+  --paper: #efe3cc;
+  --coral: #e87352;
+  --sage: #8fae8b;
 }
 
 @theme inline {
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -48,6 +52,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-paper: var(--paper);
+  --color-coral: var(--coral);
+  --color-sage: var(--sage);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -71,16 +78,13 @@
     min-height: 100dvh;
     background-image:
       radial-gradient(
-        1100px 520px at 78% -8%,
-        color-mix(in oklab, var(--primary) 9%, transparent),
+        1100px 560px at 82% -10%,
+        color-mix(in oklab, var(--primary) 12%, transparent),
         transparent 65%
       ),
-      radial-gradient(
-        900px 480px at 8% 0%,
-        color-mix(in oklab, #38bdf8 6%, transparent),
-        transparent 60%
-      );
-    background-repeat: no-repeat;
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' fill='none' stroke='%23d8a25a' stroke-opacity='.5' stroke-width='1'%3E%3Cellipse cx='120' cy='120' rx='90' ry='55' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='120' cy='120' rx='70' ry='40' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='120' cy='120' rx='50' ry='26' transform='rotate(-18 120 120)'/%3E%3Cellipse cx='400' cy='390' rx='100' ry='60' transform='rotate(14 400 390)'/%3E%3Cellipse cx='400' cy='390' rx='78' ry='45' transform='rotate(14 400 390)'/%3E%3Cellipse cx='400' cy='390' rx='56' ry='30' transform='rotate(14 400 390)'/%3E%3Cpath d='M-20 270c120-90 260 90 380-10s180-40 200 20'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 560px 560px;
   }
 
   ::selection {

@@ -1,4 +1,5 @@
 import '@fontsource-variable/manrope'
+import '@fontsource-variable/fraunces'
 import 'vue-toastification/dist/index.css'
 import './assets/main.css'
 

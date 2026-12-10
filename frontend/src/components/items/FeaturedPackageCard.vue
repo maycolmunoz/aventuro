@@ -14,7 +14,7 @@ defineProps({
 <template>
   <RouterLink
     :to="{ name: 'packages.details', params: { slug: pack.slug } }"
-    class="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(45,212,191,0.35)]"
+    class="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(216,162,90,0.35)]"
   >
     <img
       :src="pack.image"
@@ -26,7 +26,7 @@ defineProps({
 
     <Badge
       variant="secondary"
-      class="absolute left-3 top-3 border-white/10 bg-background/70 text-foreground backdrop-blur"
+      class="absolute left-3 top-3 border-paper/10 bg-background/70 text-foreground backdrop-blur"
     >
       {{ pack.category }}
     </Badge>
@@ -39,17 +39,17 @@ defineProps({
     </Badge>
 
     <div class="absolute inset-x-0 bottom-0 p-4">
-      <p class="mb-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
+      <p class="mb-1 text-[11px] font-medium uppercase tracking-[0.16em] text-paper/70">
         {{ pack.country || 'Worldwide' }} · {{ pack.duration }} days
       </p>
-      <h3 class="line-clamp-2 text-base font-semibold leading-snug text-white">
+      <h3 class="line-clamp-2 text-base font-semibold leading-snug text-paper">
         {{ pack.title }}
       </h3>
       <div class="mt-2 flex items-baseline gap-2">
         <span class="text-sm font-bold text-primary">
           {{ formatPrice(pack.priced || pack.price) }}
         </span>
-        <span v-if="pack.priced" class="text-xs text-white/60 line-through">
+        <span v-if="pack.priced" class="text-xs text-paper/60 line-through">
           {{ formatPrice(pack.price) }}
         </span>
       </div>

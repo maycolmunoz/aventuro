@@ -15,7 +15,7 @@ defineProps({
 <template>
   <RouterLink
     :to="{ name: 'packages.details', params: { slug: pack.slug } }"
-    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(45,212,191,0.35)]"
+    class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(216,162,90,0.35)]"
   >
     <div class="relative aspect-[16/10] overflow-hidden bg-muted">
       <img
@@ -28,7 +28,7 @@ defineProps({
 
       <Badge
         variant="secondary"
-        class="absolute left-3 top-3 border-white/10 bg-background/70 text-foreground backdrop-blur"
+        class="absolute left-3 top-3 border-paper/10 bg-background/70 text-foreground backdrop-blur"
       >
         {{ pack.category }}
       </Badge>

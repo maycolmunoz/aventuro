@@ -52,7 +52,7 @@ async function handleSubmit() {
       class="relative hidden overflow-hidden border-r border-border/70 bg-card p-10 lg:flex lg:flex-col lg:justify-between"
     >
       <div
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_400px_at_80%_0%,rgba(45,212,191,0.14),transparent_70%)]"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_400px_at_80%_0%,rgba(216,162,90,0.16),transparent_70%)]"
       />
       <Compass class="pointer-events-none absolute -right-24 -top-24 size-96 text-primary/5" />
 
@@ -67,7 +67,7 @@ async function handleSubmit() {
 
       <div class="relative max-w-md">
         <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Travel, simplified</p>
-        <p class="mt-4 text-3xl font-extrabold leading-tight tracking-tight">
+        <p class="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight">
           Your next adventure starts with a single search.
         </p>
         <ul class="mt-8 space-y-4 text-sm text-muted-foreground">
