@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Filters\PackageFilter;
 use App\Models\Item;
 use App\Models\Offer;
 use App\Models\Package;
+use Illuminate\Http\Request;
 
 it('paginates packages with nine per page', function () {
     $category = createCategory();
@@ -132,4 +134,38 @@ it('returns null coordinates when the package has no country', function () {
 
 it('returns 404 for an unknown package slug', function () {
     $this->getJson('/api/v1/packages/does-not-exist')->assertNotFound();
+});
+
+it('rejects a non-string search term', function () {
+    $this->getJson('/api/v1/packages?q[]=beach')
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('q');
+});
+
+it('rejects a search term longer than one hundred characters', function () {
+    $this->getJson('/api/v1/packages?q='.str_repeat('a', 101))
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('q');
+});
+
+it('ignores malformed filter values instead of failing', function () {
+    $category = createCategory();
+    createPackage($category);
+
+    $this->getJson('/api/v1/packages?price[gt][]=1')
+        ->assertOk()
+        ->assertJsonCount(1, 'list');
+
+    $request = Request::create('/api/v1/packages', 'GET', ['price' => ['gt' => [1]]]);
+
+    expect((new PackageFilter)->transform($request))->toBe([]);
+});
+
+it('returns all packages when the search term is blank', function () {
+    $category = createCategory();
+    createPackage($category);
+
+    $this->getJson('/api/v1/packages?q=%20')
+        ->assertOk()
+        ->assertJsonCount(1, 'list');
 });

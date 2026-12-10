@@ -5,14 +5,13 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Requests\Api\V1\BookingStoreRequest;
 use App\Http\Resources\Api\V1\BookingResource;
 use App\Models\Package;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class BookingController
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Request $request)
+    public function index(Request $request): AnonymousResourceCollection
     {
         $bookings = $request->user()->bookings()
             ->with('package:id,title,slug')
@@ -21,19 +20,18 @@ class BookingController
         return BookingResource::collection($bookings);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(BookingStoreRequest $request)
+    public function store(BookingStoreRequest $request): JsonResponse
     {
-        $package = Package::find($request['package_id']);
+        $validated = $request->validated();
+        $package = Package::findOrFail($validated['package_id']);
+
         $request->user()->bookings()->create([
             'package_id' => $package->id,
-            'travel_date' => $request['travel_date'],
-            'phone' => $request['phone'],
-            'address' => $request['address'],
-            'quantity' => $request['quantity'],
-            'total' => ($package->priced() ?? $package->price) * $request['quantity'],
+            'travel_date' => $validated['travel_date'],
+            'phone' => $validated['phone'],
+            'address' => $validated['address'],
+            'quantity' => $validated['quantity'],
+            'total' => ($package->priced() ?? $package->price) * $validated['quantity'],
         ]);
 
         return response()->json(status: 201);

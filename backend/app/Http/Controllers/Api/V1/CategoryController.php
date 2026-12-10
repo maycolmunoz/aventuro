@@ -8,9 +8,6 @@ use Illuminate\Http\JsonResponse;
 class CategoryController
 {
     /**
-     * Display a listing of the resource.
-     */
-    /**
      * @unauthenticated
      */
     public function index(): JsonResponse

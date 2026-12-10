@@ -16,7 +16,10 @@ class ApiFilters
         'gt' => '>',
     ];
 
-    public function transform(Request $request)
+    /**
+     * @return array<int, array{0: string, 1: string, 2: scalar}>
+     */
+    public function transform(Request $request): array
     {
         $eloQuery = [];
         foreach ($this->safeParams as $param => $operators) {
@@ -29,8 +32,10 @@ class ApiFilters
             $column = $this->columnMap[$param] ?? $param;
 
             foreach ($operators as $operator) {
-                if (isset($query[$operator])) {
-                    $eloQuery[] = [$column, $this->operatorMap[$operator], $query[$operator]];
+                $value = $query[$operator] ?? null;
+
+                if (is_scalar($value)) {
+                    $eloQuery[] = [$column, $this->operatorMap[$operator], $value];
                 }
             }
         }
