@@ -27,7 +27,11 @@ class AppServiceProvider extends ServiceProvider
 
         Scramble::registerApi('v1', [
             'api_path' => 'api',
-        ]);
+        ])->withDocumentTransformers(function (OpenApi $openApi) {
+            $openApi->secure(
+                SecurityScheme::http('bearer')
+            );
+        });
 
         Scramble::afterOpenApiGenerated(function (OpenApi $openApi) {
             $openApi->secure(

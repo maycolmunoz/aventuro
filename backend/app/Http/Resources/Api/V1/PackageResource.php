@@ -2,9 +2,13 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Models\Package;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @mixin Package
+ */
 class PackageResource extends JsonResource
 {
     /**
