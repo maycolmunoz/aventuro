@@ -42,6 +42,14 @@ it('rejects an email that is already registered', function () {
     $this->assertDatabaseCount('users', 1);
 });
 
+it('rate limits registration attempts', function () {
+    for ($attempt = 0; $attempt < 10; $attempt++) {
+        $this->postJson('/api/register', [])->assertUnprocessable();
+    }
+
+    $this->postJson('/api/register', [])->assertStatus(429);
+});
+
 it('rejects invalid registration data', function (array $overrides, string $field) {
     $payload = [
         'name' => 'Test User',

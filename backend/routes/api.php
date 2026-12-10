@@ -23,9 +23,11 @@ Route::prefix('v1')->group(function () {
         ->middleware('auth:api');
 });
 
-Route::post('/register', [RegisteredUserController::class, 'store']);
+Route::post('/register', [RegisteredUserController::class, 'store'])
+    ->middleware('throttle:10,1');
 
-Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+    ->middleware('throttle:20,1');
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth:api')

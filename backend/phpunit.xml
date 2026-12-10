@@ -12,6 +12,8 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:yOdsZeSSfav4hUz5higRmGCc6o5Ip1s5v58MRlZutjg="/>
+        <env name="JWT_SECRET" value="59446c08c9b184229a0e23d8b93bc00e3f0e2733019db992c99b36f8c6d717f7"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>
