@@ -1,41 +1,51 @@
-import client from "@/utils/client";
-import { defineStore } from "pinia";
-import { reactive, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import client from '@/utils/client'
+import { defineStore } from 'pinia'
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
+export const useFilterStore = defineStore('filter', () => {
+  const router = useRouter()
+  const categories = ref([])
+  const queries = reactive({
+    q: '',
+    categoryId: '',
+  })
 
-export const useFilterStore = defineStore('filter', ()=>{
+  async function getCategories() {
+    if (categories.value.length > 0) return
 
-    const router = useRouter()
-    const route = useRoute()
-    const categories = ref([]);
-    const queries = reactive({
-        page: 1,
-        q: '',
-        categoryId: ''
-    })
-
-    async function getCategories(){
-        if(sessionStorage.getItem('categories')){
-            categories.value = JSON.parse(sessionStorage.getItem('categories'));
-            return 
-        }
-        const res = await client.get('/api/v1/categories')
-
-        categories.value = res.data;
-        sessionStorage.setItem('categories', JSON.stringify(res.data))
+    try {
+      const cached = JSON.parse(sessionStorage.getItem('categories') || 'null')
+      if (Array.isArray(cached) && cached.length > 0) {
+        categories.value = cached
+        return
+      }
+    } catch {
+      // Ignore malformed cache and fetch fresh data.
     }
 
-    function navigate(){
-        if(route.name === 'bookings'){
-            router.push({name: route.name, query: {page: queries.page}})
-            return
-        }
-        router.push({name: route.name, query: queries})
+    const response = await client.get('/api/v1/categories')
+    categories.value = response.data ?? []
+    sessionStorage.setItem('categories', JSON.stringify(categories.value))
+  }
+
+  function navigate() {
+    const query = {}
+    const term = queries.q.trim()
+
+    if (term) query.q = term
+    if (queries.categoryId !== '' && queries.categoryId != null) {
+      query.categoryId = queries.categoryId
     }
 
+    router.push({ name: 'packages', query })
+  }
 
+  function reset() {
+    queries.q = ''
+    queries.categoryId = ''
+    router.push({ name: 'packages' })
+  }
 
-    return {getCategories, navigate, categories, queries}
-
+  return { getCategories, navigate, reset, categories, queries }
 })
