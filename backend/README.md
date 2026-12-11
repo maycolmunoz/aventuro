@@ -60,6 +60,12 @@ dev server.
 - Users are soft deleted: their bookings survive, they cannot authenticate,
   and their email stays reserved.
 
+## Admin panel
+
+- Only users with at least one role can open `/admin`; customers receive `403`.
+- Each package has at most one offer.
+- A package with bookings cannot be deleted, so booking history is preserved.
+
 ## Run
 
 ```bash

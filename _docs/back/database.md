@@ -67,7 +67,7 @@ erDiagram
 
     CATEGORIES ||--o{ PACKAGES : groups
     PACKAGES ||--o{ ITEMS : includes
-    PACKAGES ||--o{ OFFERS : discounts
+    PACKAGES ||--o| OFFERS : discounts
     USERS ||--o{ BOOKINGS : places
     PACKAGES ||--o{ BOOKINGS : booked_in
 ```
@@ -81,8 +81,13 @@ erDiagram
 - `packages.price` and `bookings.total` are `decimal(10,2)`; the application
   stores and exposes whole currency units.
 - `offers.discount` is a percentage between 5 and 100. Offers apply through
-  the end of `end_date`.
+  the end of `end_date`. `offers.package_id` is unique, so each package has at
+  most one offer.
 - `bookings.status` is `Pending`, `Payed` or `Cancelled` and defaults to
   `Pending`.
-- Foreign keys cascade on update and delete. `packages.price` and
-  `bookings.status` have indexes.
+- `bookings.package_id` restricts deletes: a package with bookings cannot be
+  removed, while `items` and `offers` still cascade with their package.
+  Deleting a category cascades to its packages, but fails if any of those
+  packages has bookings. Deleting a user (a hard delete; users are soft
+  deleted in practice) cascades to their bookings.
+- `packages.price` and `bookings.status` have indexes.

@@ -7,6 +7,7 @@ namespace App\MoonShine\Resources;
 use App\Models\Offer;
 use App\MoonShine\Pages\FormPage;
 use App\MoonShine\Traits\Properties;
+use Illuminate\Validation\Rule;
 use MoonShine\Laravel\Fields\Relationships\BelongsTo;
 use MoonShine\Laravel\Pages\Crud\DetailPage;
 use MoonShine\Laravel\Pages\Crud\IndexPage;
@@ -99,7 +100,12 @@ class OfferResource extends ModelResource
     public function formRules(mixed $item): array
     {
         return [
-            'package_id' => 'required|integer|exists:packages,id',
+            'package_id' => [
+                'required',
+                'integer',
+                'exists:packages,id',
+                Rule::unique('offers', 'package_id')->ignore($item?->id),
+            ],
             'discount' => 'required|numeric|min:5|max:100',
             'date.start_date' => 'required|date',
             'date.end_date' => 'required|date|after_or_equal:date.start_date',

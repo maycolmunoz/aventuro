@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasAdminRole;
 use App\Models\User;
 use App\MoonShine\Layouts\MoonShineLayout;
 use App\MoonShine\Pages\Dashboard;
@@ -65,6 +66,7 @@ return [
         'model' => User::class,
         'middleware' => [
             Authenticate::class,
+            EnsureUserHasAdminRole::class,
         ],
         'pipelines' => [],
     ],

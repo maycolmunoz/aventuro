@@ -4,9 +4,11 @@ use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Models\Offer;
 use App\Models\Package;
+use App\Models\User;
 use App\MoonShine\Resources\PackageResource;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 it('renders the admin dashboard and resource pages', function () {
     $admin = createSuperAdmin();
@@ -287,6 +289,64 @@ it('rejects svg package images', function () {
             'image' => UploadedFile::fake()->create('image.svg', 10, 'image/svg+xml'),
         ])
         ->assertSessionHasErrors('image', null, 'package-resource');
+});
+
+it('forbids a customer without a role from opening the admin dashboard', function () {
+    $customer = User::factory()->create();
+
+    $this->actingAs($customer, 'moonshine')
+        ->get('/admin')
+        ->assertForbidden();
+});
+
+it('deletes a package that has no bookings', function () {
+    $package = createPackage(createCategory());
+
+    $package->delete();
+
+    $this->assertModelMissing($package);
+});
+
+it('refuses to delete a package that has bookings', function () {
+    $package = createPackage(createCategory());
+    $booking = Booking::factory()->create(['package_id' => $package->id]);
+
+    expect(fn () => $package->delete())->toThrow(ValidationException::class);
+
+    $this->assertModelExists($package);
+    $this->assertModelExists($booking);
+});
+
+it('does not delete a package with bookings from the admin panel', function () {
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+    $booking = Booking::factory()->create(['package_id' => $package->id]);
+
+    $this->actingAs($admin, 'moonshine')
+        ->delete("/admin/resource/package-resource/crud/{$package->id}")
+        ->assertRedirect();
+
+    $this->assertModelExists($package);
+    $this->assertModelExists($booking);
+});
+
+it('rejects a second offer for the same package', function () {
+    $admin = createSuperAdmin();
+    $package = createPackage(createCategory());
+    Offer::factory()->create(['package_id' => $package->id]);
+
+    $this->actingAs($admin, 'moonshine')
+        ->post('/admin/resource/offer-resource/crud', [
+            'package_id' => $package->id,
+            'discount' => 10,
+            'date' => [
+                'start_date' => now()->toDateString(),
+                'end_date' => now()->addWeek()->toDateString(),
+            ],
+        ])
+        ->assertSessionHasErrors('package_id', null, 'offer-resource');
+
+    expect(Offer::where('package_id', $package->id)->count())->toBe(1);
 });
 
 it('rejects package images larger than two megabytes', function () {

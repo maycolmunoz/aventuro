@@ -10,6 +10,7 @@ import LoginView from '@/views/LoginView.vue'
 import RegisterView from '@/views/RegisterView.vue'
 import CreateBookingView from '@/views/CreateBookingView.vue'
 import { useAuthStore } from '@/stores/auth'
+import { isTokenExpired } from '@/lib/jwt'
 
 
 const router = createRouter({
@@ -75,12 +76,15 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
- const {token}=useAuthStore();
-  
-  // explicitly return false to cancel the navigation
-  if(to.meta.requiresAuth && !token) return '/login'
+  const auth = useAuthStore()
 
-   if(to.meta.noAuth && token) return '/packages'
+  if (auth.token && isTokenExpired(auth.token)) {
+    auth.clearSession()
+  }
+
+  if (to.meta.requiresAuth && !auth.token) return '/login'
+
+  if (to.meta.noAuth && auth.token) return '/packages'
 
   return true
 })

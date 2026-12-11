@@ -30,12 +30,18 @@ CORS rejects requests from the dev server.
 | `npm run preview` | Preview the production build |
 | `npm test` | Unit tests for shared helpers |
 
+## Session
+
+The JWT is stored in `localStorage`. The router clears the session when the
+token's `exp` claim has passed, and any API `401` clears it and returns to
+`/login`.
+
 ## Structure
 
 - `src/views/` — pages
 - `src/components/` — layouts, forms, items, common UI
 - `src/components/ui/` — shadcn-vue primitives (JavaScript)
-- `src/lib/` — formatting, UI helpers and world map geometry
+- `src/lib/` — formatting, JWT expiry, UI helpers and world map geometry
 - `src/components/map/` — interactive destination atlas
 - `src/stores/` — Pinia stores
 - `src/router/` — routes and auth guard

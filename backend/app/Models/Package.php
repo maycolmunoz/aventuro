@@ -7,10 +7,22 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Validation\ValidationException;
 
 class Package extends Model
 {
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Package $package): void {
+            if ($package->bookings()->exists()) {
+                throw ValidationException::withMessages([
+                    'package' => 'This package has bookings and cannot be deleted.',
+                ]);
+            }
+        });
+    }
 
     protected $fillable = [
         'category_id',
@@ -38,6 +50,11 @@ class Package extends Model
     public function offer(): HasOne
     {
         return $this->hasOne(Offer::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
     }
 
     public function category(): BelongsTo
