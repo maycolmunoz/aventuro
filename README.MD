@@ -1,7 +1,8 @@
 # 🌐 **Aventuro**
 
-Aventuro is a travel agency web application where users can explore travel packages, make reservations, and manage their accounts efficiently.  
-It uses **JWT authentication** and offers a seamless, intuitive booking experience.
+Aventuro is a travel agency web application where users can explore travel packages, make reservations, and manage their accounts efficiently. Offers a seamless, intuitive booking experience.
+
+[![Video Demo](https://img.shields.io/badge/Video-Demo-red?style=for-the-badge&logo=youtube)](https://youtu.be/LnFg3o0-9lM)
 
 [📖 Documentation](./_docs/README.md)
 
